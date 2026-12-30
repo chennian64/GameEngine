@@ -103,3 +103,7 @@ build\src\AssetPacker\Release\AssetPackerCli.exe --demo schemas assets\maps\azer
 ## 测试
 
 `tests/` 下 24 个套件覆盖：CoreBase、ObjectDB、Lua 沙箱与转译、仿真确定性（世界哈希 + 指令回放）、`.wmap` 往返、触发器动作、英雄/怪物/脚本 AI、成长系统、雕文符文、宝石镶嵌、物品词缀与套装、作弊、Buff、PvP 决斗/竞技场/锁步、存档、编辑器后端与缺口功能、音频与资源。全部为无头测试，不依赖渲染与人工交互。
+
+## 许可证
+
+[MIT](LICENSE) © 2026 chennian
