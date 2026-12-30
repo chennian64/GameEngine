@@ -81,6 +81,10 @@ CMake options: `WCE_BUILD_GUI` (ON by default — turn off for a headless engine
 
 ## Running
 
+### 1) From a source build
+
+After `cmake --build ... --config Release`, binaries land under `build\`:
+
 | Executable | Purpose |
 | --- | --- |
 | `build\src\WorldEditor\Release\WorldEditor.exe` | World editor with a built-in demo project and PIE debugging |
@@ -88,7 +92,62 @@ CMake options: `WCE_BUILD_GUI` (ON by default — turn off for a headless engine
 | `build\src\AssetPacker\Release\AssetPackerCli.exe <src> <schemaDir> <out.wmap>` | Map packing; `--project-out <dir>` exports the project, `--demo` generates the demo battlefield |
 | `build\dungeon_shot\Release\dungeon_shot.exe` | Offscreen screenshots (hidden window, never steals focus) |
 
-Pick a render backend with `--backend <gl|d3d11|d3d12|vulkan>` or the `WCE_BACKEND` environment variable; OpenGL 3.3 is the default.
+Common commands, run from the repository root:
+
+```powershell
+# HD showcase map — the default when no map path is given
+build\src\GameClient\Release\GameClient.exe
+
+# Tower-defense demo map (regenerated into assets\maps\azeroth_bastion_td.wmap)
+build\src\GameClient\Release\GameClient.exe --td
+
+# Any packed map, relative or absolute path
+build\src\GameClient\Release\GameClient.exe assets\maps\azeroth_hd_showcase.wmap
+
+# Campaign with an optional 0-based chapter index
+build\src\GameClient\Release\GameClient.exe --campaign assets\maps\my_campaign.wcamp 0
+
+# World editor
+build\src\WorldEditor\Release\WorldEditor.exe
+
+# Pack a map project into a single .wmap
+build\src\AssetPacker\Release\AssetPackerCli.exe --demo schemas assets\maps\my_map.wmap --project-out assets\maps\my_map
+```
+
+### 2) From the GitHub release
+
+The [v1.0 release](https://github.com/chennian64/GameEngine/releases/tag/v1.0) ships prebuilt `WorldEditor.exe`, `GameClient.exe`, the two demo maps and the HD art pack `wce_hd_art.wmap` (~674 MB).
+
+The binaries resolve `schemas/` and `assets/` against the source directory they were built in (`D:\GameEngine`), so lay the downloaded files out like this before running:
+
+```
+D:\GameEngine\
+├─ schemas\                          copy from the repo (5 JSON files)
+└─ assets\
+   ├─ wce_hd_art.wmap                from the release
+   └─ maps\
+      ├─ azeroth_hd_showcase.wmap    from the release
+      └─ azeroth_bastion_td.wmap     from the release
+```
+
+Then, from `D:\GameEngine`:
+
+```powershell
+# Client with the showcase map
+<path to>\GameClient.exe assets\maps\azeroth_hd_showcase.wmap
+
+# Client with the tower-defense map
+<path to>\GameClient.exe assets\maps\azeroth_bastion_td.wmap
+
+# World editor
+<path to>\WorldEditor.exe
+```
+
+For a fully relocatable build, build from source into the directory layout you want — `schemas/` and `assets/` are the only runtime inputs besides the exe itself.
+
+### 3) Choosing a render backend
+
+Pass `--backend gl|d3d11|d3d12|vulkan` or set the `WCE_BACKEND` environment variable. OpenGL 3.3 is the default; the Vulkan backend loads `vulkan-1.dll` at runtime and falls back with a message if the driver is missing.
 
 ## Assets are not in the repository
 

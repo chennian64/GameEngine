@@ -81,6 +81,10 @@ CMake 选项：`WCE_BUILD_GUI`（默认 ON，关掉只编译无头内核与打�
 
 ## 运行
 
+### 1) 从源码构建后运行
+
+执行 `cmake --build ... --config Release` 后，可执行文件位于 `build\` 下：
+
 | 可执行文件 | 说明 |
 | --- | --- |
 | `build\src\WorldEditor\Release\WorldEditor.exe` | 世界编辑器，自带示例工程与内置 PIE 调试 |
@@ -88,7 +92,62 @@ CMake 选项：`WCE_BUILD_GUI`（默认 ON，关掉只编译无头内核与打�
 | `build\src\AssetPacker\Release\AssetPackerCli.exe <src> <schemaDir> <out.wmap>` | 地图打包；`--project-out <dir>` 导出地图工程，`--demo` 生成示例战场 |
 | `build\dungeon_shot\Release\dungeon_shot.exe` | 离屏截图（隐藏窗口，不抢焦点） |
 
-渲染后端通过 `--backend <gl|d3d11|d3d12|vulkan>` 或环境变量 `WCE_BACKEND` 选择，默认 OpenGL 3.3。
+常用命令（在仓库根目录执行）：
+
+```powershell
+# 高清展示地图 —— 不带地图参数时的默认地图
+build\src\GameClient\Release\GameClient.exe
+
+# 塔防示例地图（会重新生成 assets\maps\azeroth_bastion_td.wmap）
+build\src\GameClient\Release\GameClient.exe --td
+
+# 任意打包好的地图，相对或绝对路径均可
+build\src\GameClient\Release\GameClient.exe assets\maps\azeroth_hd_showcase.wmap
+
+# 战役，章节序号可选（从 0 开始）
+build\src\GameClient\Release\GameClient.exe --campaign assets\maps\my_campaign.wcamp 0
+
+# 世界编辑器
+build\src\WorldEditor\Release\WorldEditor.exe
+
+# 把地图工程打包成单文件 .wmap
+build\src\AssetPacker\Release\AssetPackerCli.exe --demo schemas assets\maps\my_map.wmap --project-out assets\maps\my_map
+```
+
+### 2) 从 GitHub Release 下载后运行
+
+[v1.0 release](https://github.com/chennian64/GameEngine/releases/tag/v1.0) 提供预编译的 `WorldEditor.exe`、`GameClient.exe`、两张示例地图，以及高清美术包 `wce_hd_art.wmap`（约 674 MB）。
+
+两个 exe 按**构建时的源码目录**（`D:\GameEngine`）解析 `schemas/` 与 `assets/`，所以下载后请先按下面的结构摆放：
+
+```
+D:\GameEngine\
+├─ schemas\                          从仓库复制（5 个 JSON 文件）
+└─ assets\
+   ├─ wce_hd_art.wmap                来自 release
+   └─ maps\
+      ├─ azeroth_hd_showcase.wmap    来自 release
+      └─ azeroth_bastion_td.wmap     来自 release
+```
+
+然后在 `D:\GameEngine` 目录下执行：
+
+```powershell
+# 启动展示地图
+<exe 所在目录>\GameClient.exe assets\maps\azeroth_hd_showcase.wmap
+
+# 启动塔防地图
+<exe 所在目录>\GameClient.exe assets\maps\azeroth_bastion_td.wmap
+
+# 启动世界编辑器
+<exe 所在目录>\WorldEditor.exe
+```
+
+需要可任意搬迁的构建，请从源码构建到目标目录——exe 之外的运行时输入只有 `schemas/` 和 `assets/`。
+
+### 3) 选择渲染后端
+
+传 `--backend gl|d3d11|d3d12|vulkan`，或设置环境变量 `WCE_BACKEND`。默认是 OpenGL 3.3；Vulkan 后端在运行时动态加载 `vulkan-1.dll`，驱动缺失时会给出提示并回退。
 
 ## 游戏资产不入库
 
