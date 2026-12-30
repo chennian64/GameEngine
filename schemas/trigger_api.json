@@ -1,0 +1,1557 @@
+{
+  "version": 1,
+  "apis": [
+    {
+      "id": "event.map_init", "kind": "event", "category": "Game",
+      "display_template": "地图初始化时", "lua_symbol": "OnMapInit", "params": []
+    },
+    {
+      "id": "event.periodic", "kind": "event", "category": "Time",
+      "display_template": "每隔 {0} 秒触发", "lua_symbol": "OnPeriodicTimer",
+      "params": [{ "name": "interval", "type": "number", "default": "3.0" }]
+    },
+    {
+      "id": "event.unit_spawned", "kind": "event", "category": "Unit",
+      "display_template": "任意单位生成时", "lua_symbol": "OnUnitSpawned", "params": []
+    },
+    {
+      "id": "event.unit_death", "kind": "event", "category": "Unit",
+      "display_template": "任意单位死亡时", "lua_symbol": "OnUnitDeath", "params": []
+    },
+    {
+      "id": "event.unit_damaged", "kind": "event", "category": "Unit",
+      "display_template": "任意单位受到伤害时", "lua_symbol": "OnUnitDamaged", "params": []
+    },
+    {
+      "id": "event.unit_enter_region", "kind": "event", "category": "Region",
+      "display_template": "单位进入区域 {0} 时", "lua_symbol": "OnUnitEnterRegion",
+      "params": [{ "name": "region_id", "type": "string", "default": "region.goal" }]
+    },
+    {
+      "id": "event.ability_cast", "kind": "event", "category": "Ability",
+      "display_template": "单位施放技能 {0} 时", "lua_symbol": "OnAbilityCast",
+      "params": [{ "name": "ability_id", "type": "string", "default": "ability.base.frost_nova" }]
+    },
+    {
+      "id": "event.hero_level_up", "kind": "event", "category": "Hero",
+      "display_template": "英雄升级时", "lua_symbol": "OnHeroLevelUp", "params": []
+    },
+    {
+      "id": "event.item_pickup", "kind": "event", "category": "Item",
+      "display_template": "单位拾取物品时", "lua_symbol": "OnItemPickup", "params": []
+    },
+    {
+      "id": "event.item_drop", "kind": "event", "category": "Item",
+      "display_template": "单位丢弃物品时", "lua_symbol": "OnItemDrop", "params": []
+    },
+    {
+      "id": "event.item_use", "kind": "event", "category": "Item",
+      "display_template": "单位使用物品时", "lua_symbol": "OnItemUse", "params": []
+    },
+    {
+      "id": "event.item_equip", "kind": "event", "category": "Item",
+      "display_template": "英雄穿戴装备时", "lua_symbol": "OnItemEquip", "params": []
+    },
+    {
+      "id": "event.item_bought", "kind": "event", "category": "Shop",
+      "display_template": "玩家购买商店物品时", "lua_symbol": "OnItemBought", "params": []
+    },
+    {
+      "id": "event.item_sold", "kind": "event", "category": "Shop",
+      "display_template": "玩家出售物品给商店时", "lua_symbol": "OnItemSold", "params": []
+    },
+    {
+      "id": "event.player_chat", "kind": "event", "category": "Player",
+      "display_template": "玩家输入聊天指令时", "lua_symbol": "OnPlayerChat", "params": []
+    },
+    {
+      "id": "event.ui_button_click", "kind": "event", "category": "UI",
+      "display_template": "玩家点击自定义UI按钮时", "lua_symbol": "OnUiButtonClick", "params": []
+    },
+    {
+      "id": "expr.ui_event_tag", "kind": "expr", "category": "UI", "return_type": "string",
+      "display_template": "按钮点击事件标签", "lua_symbol": "Engine.GetUiEventTag", "params": []
+    },
+    {
+      "id": "event.dialogue_choice", "kind": "event", "category": "Dialogue",
+      "display_template": "玩家选择NPC对话选项时", "lua_symbol": "OnDialogueChoice", "params": []
+    },
+    {
+      "id": "event.quest_accepted", "kind": "event", "category": "任务",
+      "display_template": "接取任务时", "lua_symbol": "OnQuestAccepted", "params": []
+    },
+    {
+      "id": "event.quest_objective_updated", "kind": "event", "category": "任务",
+      "display_template": "任务目标进度更新时", "lua_symbol": "OnQuestObjectiveUpdated", "params": []
+    },
+    {
+      "id": "event.quest_completed", "kind": "event", "category": "任务",
+      "display_template": "完成任务时", "lua_symbol": "OnQuestCompleted", "params": []
+    },
+    {
+      "id": "event.quest_failed", "kind": "event", "category": "任务",
+      "display_template": "任务失败时", "lua_symbol": "OnQuestFailed", "params": []
+    },
+    {
+      "id": "event.day_night_changed", "kind": "event", "category": "Environment",
+      "display_template": "游戏昼夜交替时", "lua_symbol": "OnDayNightChanged", "params": []
+    },
+    {
+      "id": "event.destructible_destroyed", "kind": "event", "category": "World",
+      "display_template": "可破坏物(宝箱/城门)被摧毁时", "lua_symbol": "OnDestructibleDestroyed", "params": []
+    },
+    {
+      "id": "action.create_unit", "kind": "action", "category": "Unit",
+      "display_template": "为玩家 {0} 在 ({2}, {3}) 创建单位 {1}", "lua_symbol": "Engine.CreateUnit",
+      "params": [
+        { "name": "owner", "type": "number", "default": "2" },
+        { "name": "proto_id", "type": "string", "default": "unit.custom.ghoul" },
+        { "name": "x", "type": "number", "default": "4.0", "point_xy": true },
+        { "name": "y", "type": "number", "default": "16.0", "point_xy": true }
+      ]
+    },
+    {
+      "id": "action.set_unit_tag", "kind": "action", "category": "Unit",
+      "display_template": "设置单位 {0} 的标签为 {1}", "lua_symbol": "Engine.SetUnitTag",
+      "params": [
+        { "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "tag", "type": "string", "default": "named_unit" }
+      ]
+    },
+    {
+      "id": "action.order_move", "kind": "action", "category": "Unit",
+      "display_template": "命令单位 {0} 移动到 ({1}, {2})", "lua_symbol": "Engine.OrderMoveTo",
+      "params": [
+        { "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "x", "type": "number", "default": "28.0", "point_xy": true },
+        { "name": "y", "type": "number", "default": "16.0", "point_xy": true }
+      ]
+    },
+    {
+      "id": "action.order_attack_move", "kind": "action", "category": "Unit",
+      "display_template": "命令单位 {0} 攻击移动到 ({1}, {2})", "lua_symbol": "Engine.OrderAttackMoveTo",
+      "params": [
+        { "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "x", "type": "number", "default": "28.0", "point_xy": true },
+        { "name": "y", "type": "number", "default": "16.0", "point_xy": true }
+      ]
+    },
+    {
+      "id": "action.deal_damage", "kind": "action", "category": "Combat",
+      "display_template": "令 {0} 对 {1} 造成 {2} 点伤害", "lua_symbol": "Engine.DealDamage",
+      "params": [
+        { "name": "source", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "target", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "amount", "type": "number", "default": "50.0" }
+      ]
+    },
+    {
+      "id": "action.add_buff", "kind": "action", "category": "Combat",
+      "display_template": "为 {0} 施加状态 {1} 持续 {2} 秒", "lua_symbol": "Engine.AddBuff",
+      "params": [
+        { "name": "target", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "buff_id", "type": "string", "default": "buff.base.frost_slow" },
+        { "name": "duration", "type": "number", "default": "3.5" }
+      ]
+    },
+    {
+      "id": "action.kill_unit", "kind": "action", "category": "Unit",
+      "display_template": "杀死单位 {0}", "lua_symbol": "Engine.KillUnit",
+      "params": [{ "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" }]
+    },
+    {
+      "id": "action.add_score", "kind": "action", "category": "Game",
+      "display_template": "为玩家 {0} 增加 {1} 分", "lua_symbol": "Engine.AddScore",
+      "params": [
+        { "name": "player", "type": "number", "default": "1" },
+        { "name": "delta", "type": "number", "default": "10" }
+      ]
+    },
+    {
+      "id": "action.floating_text", "kind": "action", "category": "Visual",
+      "display_template": "在 ({1}, {2}) 飘字显示 {0}", "lua_symbol": "Engine.ShowFloatingText",
+      "params": [
+        { "name": "text", "type": "string", "default": "+10 Gold" },
+        { "name": "x", "type": "number", "default": "16.0", "point_xy": true },
+        { "name": "y", "type": "number", "default": "16.0", "point_xy": true }
+      ]
+    },
+    {
+      "id": "action.play_effect", "kind": "action", "category": "Visual",
+      "display_template": "在 ({1}, {2}) 播放特效 {0}", "lua_symbol": "Engine.PlayEffect",
+      "params": [
+        { "name": "fx_kind", "type": "string", "default": "frost_nova" },
+        { "name": "x", "type": "number", "default": "16.0", "point_xy": true },
+        { "name": "y", "type": "number", "default": "16.0", "point_xy": true }
+      ]
+    },
+    {
+      "id": "action.give_item", "kind": "action", "category": "物品",
+      "display_template": "给予单位 {0} 物品 {1}", "lua_symbol": "Engine.GiveItem",
+      "params": [
+        { "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "item_id", "type": "string", "default": "item.base.potion_hp" }
+      ]
+    },
+    {
+      "id": "action.spawn_item", "kind": "action", "category": "物品",
+      "display_template": "在 ({1}, {2}) 掉落物品 {0}", "lua_symbol": "Engine.SpawnGroundItem",
+      "params": [
+        { "name": "item_id", "type": "string", "default": "item.base.claws_attack" },
+        { "name": "x", "type": "number", "default": "20.0", "point_xy": true },
+        { "name": "y", "type": "number", "default": "16.0", "point_xy": true }
+      ]
+    },
+    {
+      "id": "action.add_exp", "kind": "action", "category": "英雄",
+      "display_template": "给予英雄 {0} {1} 点经验值", "lua_symbol": "Engine.AddHeroExp",
+      "params": [
+        { "name": "hero", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "exp", "type": "number", "default": "50" }
+      ]
+    },
+    {
+      "id": "action.learn_talent", "kind": "action", "category": "天赋",
+      "display_template": "令英雄 {0} 学习天赋 {1}", "lua_symbol": "Engine.LearnTalent",
+      "params": [
+        { "name": "hero", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "talent_id", "type": "string", "default": "talent.base.vitality" }
+      ]
+    },
+    {
+      "id": "action.log", "kind": "action", "category": "调试",
+      "display_template": "输出日志 {0}", "lua_symbol": "Engine.Log",
+      "params": [{ "name": "message", "type": "string", "default": "触发器已执行" }]
+    },
+    {
+      "id": "action.add_gold", "kind": "action", "category": "经济",
+      "display_template": "为玩家 {0} 增加 {1} 金币", "lua_symbol": "Engine.AddGold",
+      "params": [
+        { "name": "player", "type": "number", "default": "1" },
+        { "name": "delta", "type": "number", "default": "100" }
+      ]
+    },
+    {
+      "id": "action.add_lumber", "kind": "action", "category": "经济",
+      "display_template": "为玩家 {0} 增加 {1} 木材", "lua_symbol": "Engine.AddLumber",
+      "params": [
+        { "name": "player", "type": "number", "default": "1" },
+        { "name": "delta", "type": "number", "default": "50" }
+      ]
+    },
+    {
+      "id": "action.blink_unit", "kind": "action", "category": "法术",
+      "display_template": "令单位 {0} 闪烁传送至 ({1}, {2})", "lua_symbol": "Engine.BlinkUnit",
+      "params": [
+        { "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "x", "type": "number", "default": "24.0", "point_xy": true },
+        { "name": "y", "type": "number", "default": "16.0", "point_xy": true }
+      ]
+    },
+    {
+      "id": "action.polymorph", "kind": "action", "category": "法术",
+      "display_template": "将单位 {0} 变形为绵羊持续 {1} 秒", "lua_symbol": "Engine.PolymorphUnit",
+      "params": [
+        { "name": "target", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "duration", "type": "number", "default": "4.0" }
+      ]
+    },
+    {
+      "id": "action.dispel_buffs", "kind": "action", "category": "法术",
+      "display_template": "驱散单位 {0} 身上的状态(仅负面={1})", "lua_symbol": "Engine.DispelBuffs",
+      "params": [
+        { "name": "target", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "harmful_only", "type": "bool", "default": "true" }
+      ]
+    },
+    {
+      "id": "action.roll_loot", "kind": "action", "category": "掉落",
+      "display_template": "在 ({1}, {2}) 按掉落表 {0} 生成战利品", "lua_symbol": "Engine.RollLootTable",
+      "params": [
+        { "name": "loot_table", "type": "string", "default": "loot.creep.common" },
+        { "name": "x", "type": "number", "default": "16.0", "point_xy": true },
+        { "name": "y", "type": "number", "default": "16.0", "point_xy": true }
+      ]
+    },
+    {
+      "id": "action.create_quest", "kind": "action", "category": "任务",
+      "display_template": "创建任务 {0} 标题 {1} 奖励 {3} 金币 {4} 经验", "lua_symbol": "Engine.CreateQuest",
+      "params": [
+        { "name": "quest_id", "type": "string", "default": "quest.new_1" },
+        { "name": "title", "type": "string", "default": "新任务" },
+        { "name": "desc", "type": "string", "default": "击败目标敌人" },
+        { "name": "reward_gold", "type": "number", "default": "200" },
+        { "name": "reward_exp", "type": "number", "default": "150" }
+      ]
+    },
+    {
+      "id": "action.update_quest", "kind": "action", "category": "任务",
+      "display_template": "推进任务 {0} 目标 #{1} 进度 +{2}", "lua_symbol": "Engine.UpdateQuestObjective",
+      "params": [
+        { "name": "quest_id", "type": "string", "default": "quest.defend_bastion" },
+        { "name": "obj_index", "type": "number", "default": "0" },
+        { "name": "delta", "type": "number", "default": "1" }
+      ]
+    },
+    {
+      "id": "action.complete_quest", "kind": "action", "category": "任务",
+      "display_template": "完成任务 {0} 并领取奖励", "lua_symbol": "Engine.CompleteQuest",
+      "params": [{ "name": "quest_id", "type": "string", "default": "quest.defend_bastion" }]
+    },
+    {
+      "id": "action.accept_quest", "kind": "action", "category": "任务",
+      "display_template": "接取任务 {0}（校验等级与前置）", "lua_symbol": "Engine.AcceptQuest",
+      "params": [{ "name": "quest_id", "type": "string", "default": "quest.defend_bastion" }]
+    },
+    {
+      "id": "action.fail_quest", "kind": "action", "category": "任务",
+      "display_template": "令任务 {0} 失败", "lua_symbol": "Engine.FailQuest",
+      "params": [{ "name": "quest_id", "type": "string", "default": "quest.defend_bastion" }]
+    },
+    {
+      "id": "action.add_quest_objective", "kind": "action", "category": "任务",
+      "display_template": "为任务 {0} 添加目标 {1}（需推进 {2} 次）", "lua_symbol": "Engine.AddQuestObjective",
+      "params": [
+        { "name": "quest_id", "type": "string", "default": "quest.new_1" },
+        { "name": "desc", "type": "string", "default": "新任务目标" },
+        { "name": "target", "type": "number", "default": "1" }
+      ]
+    },
+    {
+      "id": "action.play_cinematic", "kind": "action", "category": "剧情",
+      "display_template": "播放过场动画轨道 {0}", "lua_symbol": "Engine.PlayCinematic",
+      "params": [{ "name": "track_id", "type": "string", "default": "cin.intro" }]
+    },
+    {
+      "id": "action.set_ui_text", "kind": "action", "category": "UI",
+      "display_template": "设置自定义UI控件 {0} 文本为 {1}", "lua_symbol": "Engine.SetUiWidgetText",
+      "params": [
+        { "name": "widget_id", "type": "string", "default": "ui.wave_banner" },
+        { "name": "text", "type": "string", "default": "新波次来临！" }
+      ]
+    },
+    {
+      "id": "action.set_ui_visible", "kind": "action", "category": "UI",
+      "display_template": "设置自定义UI控件 {0} 可见性为 {1}", "lua_symbol": "Engine.SetUiWidgetVisible",
+      "params": [
+        { "name": "widget_id", "type": "string", "default": "ui.wave_banner" },
+        { "name": "visible", "type": "bool", "default": "true" }
+      ]
+    },
+    {
+      "id": "action.set_alliance", "kind": "action", "category": "阵营",
+      "display_template": "设置玩家 {0} 与玩家 {1} 的外交关系为 {2}", "lua_symbol": "Engine.SetAlliance",
+      "params": [
+        { "name": "player_a", "type": "number", "default": "1" },
+        { "name": "player_b", "type": "number", "default": "3" },
+        { "name": "relation", "type": "string", "default": "ally" }
+      ]
+    },
+    {
+      "id": "action.set_time_of_day", "kind": "action", "category": "环境",
+      "display_template": "将游戏时间设为 {0} 点", "lua_symbol": "Engine.SetTimeOfDay",
+      "params": [{ "name": "hour", "type": "number", "default": "20.0" }]
+    },
+    {
+      "id": "action.set_weather", "kind": "action", "category": "环境",
+      "display_template": "切换地图天气为 {0}", "lua_symbol": "Engine.SetWeather",
+      "params": [{ "name": "weather", "type": "string", "default": "rain", "enum": ["clear", "rain", "snow", "fog"] }]
+    },
+    {
+      "id": "action.research_upgrade", "kind": "action", "category": "科技",
+      "display_template": "为玩家 {0} 研发科技 {1}", "lua_symbol": "Engine.ResearchUpgrade",
+      "params": [
+        { "name": "player", "type": "number", "default": "1" },
+        { "name": "upgrade_id", "type": "string", "default": "upgrade.iron_forged_swords" }
+      ]
+    },
+    {
+      "id": "action.set_tech_availability", "kind": "action", "category": "科技",
+      "display_template": "设置玩家 {0} 对 {1} 的科技可用性为 {2}", "lua_symbol": "Engine.SetTechAvailability",
+      "params": [
+        { "name": "player", "type": "number", "default": "1" },
+        { "name": "proto_id", "type": "string", "default": "unit.base.knight" },
+        { "name": "available", "type": "bool", "default": "true" }
+      ]
+    },
+    {
+      "id": "expr.is_tech_available", "kind": "expr", "category": "科技", "return_type": "bool",
+      "display_template": "玩家 {0} 是否可研发/训练 {1}", "lua_symbol": "Engine.IsTechAvailable",
+      "params": [
+        { "name": "player", "type": "number", "default": "1" },
+        { "name": "proto_id", "type": "string", "default": "unit.base.knight" }
+      ]
+    },
+    {
+      "id": "action.open_dialogue", "kind": "action", "category": "对话",
+      "display_template": "为英雄 {0} 打开NPC对话 {1} (关联NPC={2})", "lua_symbol": "Engine.OpenDialogue",
+      "params": [
+        { "name": "hero", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "dialogue_id", "type": "string", "default": "dlg.elder_intro" },
+        { "name": "npc", "type": "unit", "default": "0" }
+      ]
+    },
+    {
+      "id": "action.spawn_destructible", "kind": "action", "category": "场景",
+      "display_template": "在 ({1}, {2}) 按原型 {0} 生成可破坏物 (自定义ID={3})", "lua_symbol": "Engine.SpawnDestructible",
+      "params": [
+        { "name": "proto_id", "type": "string", "default": "destructible.base.wooden_gate" },
+        { "name": "x", "type": "number", "default": "16.0", "point_xy": true },
+        { "name": "y", "type": "number", "default": "16.0", "point_xy": true },
+        { "name": "custom_id", "type": "string", "default": "" }
+      ]
+    },
+    {
+      "id": "action.damage_destructible", "kind": "action", "category": "场景",
+      "display_template": "由 {2} 对可破坏物 {0} 造成 {1} 点伤害", "lua_symbol": "Engine.DamageInteractable",
+      "params": [
+        { "name": "interactable_id", "type": "string", "default": "inter.north_gate" },
+        { "name": "damage", "type": "number", "default": "150.0" },
+        { "name": "attacker", "type": "unit", "default": "Engine.GetTriggeringUnit()" }
+      ]
+    },
+    {
+      "id": "action.order_attack_interactable", "kind": "action", "category": "场景",
+      "display_template": "命令单位 {0} 攻击可破坏物 {1}", "lua_symbol": "Engine.OrderAttackInteractable",
+      "params": [
+        { "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "interactable_id", "type": "string", "default": "inter.north_gate" }
+      ]
+    },
+    {
+      "id": "action.spawn_projectile", "kind": "action", "category": "Combat",
+      "display_template": "由 {1} 向 {2}/({3},{4}) 发射投射物 {0} 伤害 {5} 学派 {6}", "lua_symbol": "Engine.SpawnProjectile",
+      "params": [
+        { "name": "proto_id", "type": "string", "default": "projectile.base.fireball" },
+        { "name": "source", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "target", "type": "unit", "default": "Engine.GetAttackingUnit()" },
+        { "name": "target_x", "type": "number", "default": "16.0" },
+        { "name": "target_y", "type": "number", "default": "16.0" },
+        { "name": "damage", "type": "number", "default": "45.0" },
+        { "name": "school", "type": "number", "default": "2" }
+      ]
+    },
+    {
+      "id": "action.play_sound", "kind": "action", "category": "音频",
+      "display_template": "在 ({1}, {2}) 播放音效原型 {0} (强制2D={3})", "lua_symbol": "Engine.PlaySound",
+      "params": [
+        { "name": "sound_id", "type": "string", "default": "sound.base.spell" },
+        { "name": "x", "type": "number", "default": "16.0", "point_xy": true },
+        { "name": "y", "type": "number", "default": "16.0", "point_xy": true },
+        { "name": "force_2d", "type": "bool", "default": "false" }
+      ]
+    },
+    {
+      "id": "expr.triggering_unit", "kind": "expr", "category": "Event", "return_type": "unit",
+      "display_template": "触发单位", "lua_symbol": "Engine.GetTriggeringUnit", "params": []
+    },
+    {
+      "id": "expr.attacking_unit", "kind": "expr", "category": "Event", "return_type": "unit",
+      "display_template": "攻击单位", "lua_symbol": "Engine.GetAttackingUnit", "params": []
+    },
+    {
+      "id": "expr.damage_amount", "kind": "expr", "category": "Event", "return_type": "number",
+      "display_template": "事件伤害值", "lua_symbol": "Engine.GetDamageAmount", "params": []
+    },
+    {
+      "id": "expr.unit_owner", "kind": "expr", "category": "Unit", "return_type": "number",
+      "display_template": "单位 {0} 的所属玩家", "lua_symbol": "Engine.GetUnitOwner",
+      "params": [{ "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" }]
+    },
+    {
+      "id": "expr.unit_hp", "kind": "expr", "category": "Unit", "return_type": "number",
+      "display_template": "单位 {0} 的当前生命值", "lua_symbol": "Engine.GetUnitHP",
+      "params": [{ "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" }]
+    },
+    {
+      "id": "expr.unit_x", "kind": "expr", "category": "Unit", "return_type": "number",
+      "display_template": "单位 {0} 的 X 坐标", "lua_symbol": "Engine.GetUnitX",
+      "params": [{ "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" }]
+    },
+    {
+      "id": "expr.unit_y", "kind": "expr", "category": "Unit", "return_type": "number",
+      "display_template": "单位 {0} 的 Y 坐标", "lua_symbol": "Engine.GetUnitY",
+      "params": [{ "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" }]
+    },
+    {
+      "id": "expr.unit_proto", "kind": "expr", "category": "Unit", "return_type": "string",
+      "display_template": "单位 {0} 的原型键", "lua_symbol": "Engine.GetUnitProtoId",
+      "params": [{ "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" }]
+    },
+    {
+      "id": "expr.unit_by_tag", "kind": "expr", "category": "Unit", "return_type": "unit",
+      "display_template": "标签为 {0} 的单位", "lua_symbol": "Engine.GetUnitByTag",
+      "params": [{ "name": "tag", "type": "string", "default": "boss_1" }]
+    },
+    {
+      "id": "expr.unit_tag", "kind": "expr", "category": "Unit", "return_type": "string",
+      "display_template": "单位 {0} 的标签", "lua_symbol": "Engine.GetUnitTag",
+      "params": [{ "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" }]
+    },
+    {
+      "id": "expr.units_by_tag", "kind": "expr", "category": "Unit", "return_type": "unit_list",
+      "display_template": "所有标签为 {0} 的单位", "lua_symbol": "Engine.GetUnitsByTag",
+      "params": [{ "name": "tag", "type": "string", "default": "boss_1" }]
+    },
+    {
+      "id": "expr.score", "kind": "expr", "category": "Game", "return_type": "number",
+      "display_template": "玩家 {0} 的分数", "lua_symbol": "Engine.GetScore",
+      "params": [{ "name": "player", "type": "number", "default": "1" }]
+    },
+    {
+      "id": "expr.gold", "kind": "expr", "category": "经济", "return_type": "number",
+      "display_template": "玩家 {0} 的金币", "lua_symbol": "Engine.GetGold",
+      "params": [{ "name": "player", "type": "number", "default": "1" }]
+    },
+    {
+      "id": "expr.lumber", "kind": "expr", "category": "经济", "return_type": "number",
+      "display_template": "玩家 {0} 的木材", "lua_symbol": "Engine.GetLumber",
+      "params": [{ "name": "player", "type": "number", "default": "1" }]
+    },
+    {
+      "id": "expr.hero_level", "kind": "expr", "category": "Hero", "return_type": "number",
+      "display_template": "英雄 {0} 的等级", "lua_symbol": "Engine.GetHeroLevel",
+      "params": [{ "name": "hero", "type": "unit", "default": "Engine.GetTriggeringUnit()" }]
+    },
+    {
+      "id": "expr.time_of_day", "kind": "expr", "category": "环境", "return_type": "number",
+      "display_template": "当前游戏时钟(0~24)", "lua_symbol": "Engine.GetTimeOfDay", "params": []
+    },
+    {
+      "id": "expr.is_night", "kind": "expr", "category": "环境", "return_type": "bool",
+      "display_template": "当前是否为夜晚", "lua_symbol": "Engine.IsNightTime", "params": []
+    },
+    {
+      "id": "expr.event_text", "kind": "expr", "category": "Event", "return_type": "string",
+      "display_template": "事件文本(聊天指令/按钮ID/物品ID)", "lua_symbol": "Engine.GetEventText", "params": []
+    },
+    {
+      "id": "expr.are_allies", "kind": "expr", "category": "阵营", "return_type": "bool",
+      "display_template": "玩家 {0} 与玩家 {1} 是否结盟", "lua_symbol": "Engine.AreAllies",
+      "params": [
+        { "name": "player_a", "type": "number", "default": "1" },
+        { "name": "player_b", "type": "number", "default": "2" }
+      ]
+    },
+    {
+      "id": "action.enter_dungeon", "kind": "action", "category": "副本",
+      "display_template": "进入随机副本(主题 {0}, 等级 {1}, 难度 {2}, 词缀 {3}, 种子 {4})",
+      "lua_symbol": "Engine.EnterRandomDungeon",
+      "params": [
+        { "name": "theme_idx", "type": "number", "default": "1" },
+        { "name": "level", "type": "number", "default": "5" },
+        { "name": "difficulty_idx", "type": "number", "default": "1" },
+        { "name": "affixes", "type": "number", "default": "1" },
+        { "name": "seed", "type": "number", "default": "20261225" }
+      ]
+    },
+    {
+      "id": "expr.dungeon_level", "kind": "expr", "category": "副本", "return_type": "number",
+      "display_template": "当前随机副本等级", "lua_symbol": "Engine.GetDungeonLevel", "params": []
+    },
+    {
+      "id": "expr.units_in_range", "kind": "expr", "category": "Unit", "return_type": "unit_list",
+      "display_template": "({0}, {1}) 半径 {2} 内属于玩家 {3} 的单位组", "lua_symbol": "Engine.GetUnitsInRange",
+      "params": [
+        { "name": "x", "type": "number", "default": "16.0", "point_xy": true },
+        { "name": "y", "type": "number", "default": "16.0", "point_xy": true },
+        { "name": "radius", "type": "number", "default": "4.0" },
+        { "name": "owner_filter", "type": "number", "default": "2" }
+      ]
+    },
+    {
+      "id": "event.unit_leave_region", "kind": "event", "category": "Region",
+      "display_template": "单位离开区域 {0} 时", "lua_symbol": "OnUnitLeaveRegion",
+      "params": [{ "name": "region_id", "type": "string", "default": "region.goal" }]
+    },
+    {
+      "id": "action.remove_unit", "kind": "action", "category": "Unit",
+      "display_template": "移除单位 {0}", "lua_symbol": "Engine.RemoveUnit",
+      "params": [{ "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" }]
+    },
+    {
+      "id": "action.remove_buff", "kind": "action", "category": "Combat",
+      "display_template": "移除 {0} 身上的状态 {1}", "lua_symbol": "Engine.RemoveBuff",
+      "params": [
+        { "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "buff_id", "type": "string", "default": "buff.base.frost_slow" }
+      ]
+    },
+    {
+      "id": "action.set_unit_hp", "kind": "action", "category": "Unit",
+      "display_template": "设置 {0} 生命值为 {1}", "lua_symbol": "Engine.SetUnitHP",
+      "params": [
+        { "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "hp", "type": "number", "default": "100.0" }
+      ]
+    },
+    {
+      "id": "action.set_unit_mana", "kind": "action", "category": "Unit",
+      "display_template": "设置 {0} 魔法值为 {1}", "lua_symbol": "Engine.SetUnitMana",
+      "params": [
+        { "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "mana", "type": "number", "default": "100.0" }
+      ]
+    },
+    {
+      "id": "action.cast_ability_at_point", "kind": "action", "category": "Ability",
+      "display_template": "让 {0} 对 ({2}, {3}) 施放技能 {1} (等级 {4})", "lua_symbol": "Engine.CastAbilityAtPoint",
+      "params": [
+        { "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "ability_id", "type": "string", "default": "ability.base.frost_nova_arc" },
+        { "name": "x", "type": "number", "default": "16.0", "point_xy": true },
+        { "name": "y", "type": "number", "default": "16.0", "point_xy": true },
+        { "name": "level", "type": "number", "default": "1" }
+      ]
+    },
+    {
+      "id": "action.cast_ability_slot", "kind": "action", "category": "Ability",
+      "display_template": "让 {0} 对 ({2}, {3}) 施放技能栏第 {1} 个技能", "lua_symbol": "Engine.CastAbilitySlot",
+      "params": [
+        { "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "slot", "type": "number", "default": "0" },
+        { "name": "x", "type": "number", "default": "16.0", "point_xy": true },
+        { "name": "y", "type": "number", "default": "16.0", "point_xy": true }
+      ]
+    },
+    {
+      "id": "action.upgrade_ability", "kind": "action", "category": "Ability",
+      "display_template": "为 {0} 升级技能 {1}", "lua_symbol": "Engine.UpgradeAbility",
+      "params": [
+        { "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "ability_id", "type": "string", "default": "ability.base.frost_nova_arc" }
+      ]
+    },
+    {
+      "id": "action.use_item", "kind": "action", "category": "Item",
+      "display_template": "使用 {0} 背包第 {1} 格物品", "lua_symbol": "Engine.UseItem",
+      "params": [
+        { "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "slot", "type": "number", "default": "0" }
+      ]
+    },
+    {
+      "id": "action.drop_item", "kind": "action", "category": "Item",
+      "display_template": "丢弃 {0} 背包第 {1} 格物品", "lua_symbol": "Engine.DropItem",
+      "params": [
+        { "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "slot", "type": "number", "default": "0" }
+      ]
+    },
+    {
+      "id": "action.equip_from_inventory", "kind": "action", "category": "Item",
+      "display_template": "将 {0} 背包第 {1} 格物品装备上", "lua_symbol": "Engine.EquipFromInventory",
+      "params": [
+        { "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "slot", "type": "number", "default": "0" }
+      ]
+    },
+    {
+      "id": "action.equip_item", "kind": "action", "category": "Item",
+      "display_template": "直接为 {0} 装备物品 {1}", "lua_symbol": "Engine.EquipItem",
+      "params": [
+        { "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "item_id", "type": "string", "default": "item.base.sword_1h" }
+      ]
+    },
+    {
+      "id": "action.unequip_slot", "kind": "action", "category": "Item",
+      "display_template": "卸下 {0} 的装备栏 {1}", "lua_symbol": "Engine.UnequipSlot",
+      "params": [
+        { "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "equip_slot", "type": "number", "default": "0" }
+      ]
+    },
+    {
+      "id": "action.enchant_slot", "kind": "action", "category": "Item",
+      "display_template": "为 {0} 的装备栏 {1} 附魔 {2}", "lua_symbol": "Engine.EnchantSlot",
+      "params": [
+        { "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "equip_slot", "type": "number", "default": "0" },
+        { "name": "enchant_id", "type": "string", "default": "enchant.base.fiery_weapon" }
+      ]
+    },
+    {
+      "id": "action.spawn_hero_class", "kind": "action", "category": "Unit",
+      "display_template": "为玩家 {0} 在 ({2}, {3}) 创建职业英雄 {1}", "lua_symbol": "Engine.SpawnHeroClass",
+      "params": [
+        { "name": "player", "type": "number", "default": "1" },
+        { "name": "class_key", "type": "string", "default": "warrior" },
+        { "name": "x", "type": "number", "default": "24.0", "point_xy": true },
+        { "name": "y", "type": "number", "default": "16.0", "point_xy": true }
+      ]
+    },
+    {
+      "id": "action.deal_damage_typed", "kind": "action", "category": "Combat",
+      "display_template": "让 {0} 对 {1} 造成 {2} 点伤害类型 {3}", "lua_symbol": "Engine.DealDamageTyped",
+      "params": [
+        { "name": "source", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "target", "type": "unit", "default": "Engine.GetTargetUnit()" },
+        { "name": "amount", "type": "number", "default": "50.0" },
+        { "name": "damage_type", "type": "number", "default": "0" }
+      ]
+    },
+    {
+      "id": "action.deal_school_damage", "kind": "action", "category": "Combat",
+      "display_template": "让 {0} 对 {1} 造成 {2} 点伤害学派 {3}", "lua_symbol": "Engine.DealSchoolDamage",
+      "params": [
+        { "name": "source", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "target", "type": "unit", "default": "Engine.GetTargetUnit()" },
+        { "name": "amount", "type": "number", "default": "50.0" },
+        { "name": "school", "type": "number", "default": "1" }
+      ]
+    },
+    {
+      "id": "action.play_spell_vfx", "kind": "action", "category": "VFX",
+      "display_template": "在 ({1}, {2}) 播放特效 {0} (学派 {3}, 半径 {4})", "lua_symbol": "Engine.PlaySpellVfx",
+      "params": [
+        { "name": "vfx_kind", "type": "string", "default": "frost_nova" },
+        { "name": "x", "type": "number", "default": "16.0", "point_xy": true },
+        { "name": "y", "type": "number", "default": "16.0", "point_xy": true },
+        { "name": "school", "type": "number", "default": "1" },
+        { "name": "radius", "type": "number", "default": "3.5" }
+      ]
+    },
+    {
+      "id": "action.add_unit_resource", "kind": "action", "category": "Combat",
+      "display_template": "为 {0} 增加资源 {1}", "lua_symbol": "Engine.AddUnitResource",
+      "params": [
+        { "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "amount", "type": "number", "default": "10" }
+      ]
+    },
+    {
+      "id": "action.buy_from_shop", "kind": "action", "category": "Economy",
+      "display_template": "让 {0} 从商店 {1} 购买物品 {2}", "lua_symbol": "Engine.BuyFromShop",
+      "params": [
+        { "name": "buyer", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "shop", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "item_id", "type": "string", "default": "item.base.potion_hp" }
+      ]
+    },
+    {
+      "id": "action.sell_to_shop", "kind": "action", "category": "Economy",
+      "display_template": "让 {0} 向商店 {1} 出售背包第 {2} 格物品", "lua_symbol": "Engine.SellToShop",
+      "params": [
+        { "name": "seller", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "shop", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "slot", "type": "number", "default": "0" }
+      ]
+    },
+    {
+      "id": "action.revive_hero", "kind": "action", "category": "Unit",
+      "display_template": "复活玩家 {0} 的第 {1} 位阵亡英雄 (付费={2})", "lua_symbol": "Engine.ReviveHero",
+      "params": [
+        { "name": "player", "type": "number", "default": "1" },
+        { "name": "index", "type": "number", "default": "0" },
+        { "name": "pay", "type": "bool", "default": "true" }
+      ]
+    },
+    {
+      "id": "action.order_harvest", "kind": "action", "category": "Economy",
+      "display_template": "让 {0} 采集金矿 {1} (回城点 {2}, {3})", "lua_symbol": "Engine.OrderHarvest",
+      "params": [
+        { "name": "worker", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "mine", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "x", "type": "number", "default": "24.0", "point_xy": true },
+        { "name": "y", "type": "number", "default": "16.0", "point_xy": true }
+      ]
+    },
+    {
+      "id": "action.construct_building", "kind": "action", "category": "Economy",
+      "display_template": "让 {0} 在 ({2}, {3}) 建造 {1}", "lua_symbol": "Engine.ConstructBuilding",
+      "params": [
+        { "name": "worker", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "proto_id", "type": "string", "default": "unit.base.barracks" },
+        { "name": "x", "type": "number", "default": "20.0", "point_xy": true },
+        { "name": "y", "type": "number", "default": "20.0", "point_xy": true }
+      ]
+    },
+    {
+      "id": "action.train_unit", "kind": "action", "category": "Economy",
+      "display_template": "让建筑 {0} 训练单位 {1}", "lua_symbol": "Engine.TrainUnit",
+      "params": [
+        { "name": "building", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "proto_id", "type": "string", "default": "unit.base.melee" }
+      ]
+    },
+    {
+      "id": "action.set_ui_value", "kind": "action", "category": "UI",
+      "display_template": "设置界面控件 {0} 数值为 {1}", "lua_symbol": "Engine.SetUiWidgetValue",
+      "params": [
+        { "name": "widget_id", "type": "string", "default": "ui.boss_bar" },
+        { "name": "value", "type": "number", "default": "1.0" }
+      ]
+    },
+    {
+      "id": "action.unit_stop", "kind": "action", "category": "Unit",
+      "display_template": "停止单位 {0} 的当前动作", "lua_symbol": "Engine.StopUnit",
+      "params": [
+        { "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" }
+      ]
+    },
+    {
+      "id": "action.unit_hold", "kind": "action", "category": "Unit",
+      "display_template": "让单位 {0} 原地警戒（不再自动追击）", "lua_symbol": "Engine.HoldUnit",
+      "params": [
+        { "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" }
+      ]
+    },
+    {
+      "id": "action.unit_face", "kind": "action", "category": "Unit",
+      "display_template": "令单位 {0} 朝向 {1} 度", "lua_symbol": "Engine.SetUnitFacing",
+      "params": [
+        { "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "degrees", "type": "number", "default": "0.0" }
+      ]
+    },
+    {
+      "id": "action.unit_set_owner", "kind": "action", "category": "Unit",
+      "display_template": "将单位 {0} 的所属改为玩家 {1}", "lua_symbol": "Engine.SetUnitOwner",
+      "params": [
+        { "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "player", "type": "number", "default": "1" }
+      ]
+    },
+    {
+      "id": "action.unit_attack_unit", "kind": "action", "category": "Unit",
+      "display_template": "命令单位 {0} 攻击单位 {1}", "lua_symbol": "Engine.OrderAttackUnit",
+      "params": [
+        { "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "target", "type": "unit", "default": "Engine.GetTargetUnit()" }
+      ]
+    },
+    {
+      "id": "action.unit_patrol", "kind": "action", "category": "Unit",
+      "display_template": "命令单位 {0} 在 ({1}, {2}) 与 ({3}, {4}) 之间巡逻", "lua_symbol": "Engine.PatrolUnit",
+      "params": [
+        { "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "x1", "type": "number", "default": "20.0", "point_xy": true },
+        { "name": "y1", "type": "number", "default": "20.0", "point_xy": true },
+        { "name": "x2", "type": "number", "default": "28.0", "point_xy": true },
+        { "name": "y2", "type": "number", "default": "28.0", "point_xy": true }
+      ]
+    },
+    {
+      "id": "action.unit_patrol_route", "kind": "action", "category": "Unit",
+      "display_template": "设置单位 {0} 多点巡逻路径为 {1}", "lua_symbol": "Engine.SetAIPatrol",
+      "params": [
+        { "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "waypoints", "type": "string", "default": "20,20;28,20;28,28" }
+      ]
+    },
+    {
+      "id": "action.declare_victory", "kind": "action", "category": "Game",
+      "display_template": "宣告游戏胜利，原因：{0}", "lua_symbol": "Engine.DeclareVictory",
+      "params": [
+        { "name": "reason", "type": "string", "default": "任务达成，获得胜利！" }
+      ]
+    },
+    {
+      "id": "action.declare_defeat", "kind": "action", "category": "Game",
+      "display_template": "宣告游戏失败，原因：{0}", "lua_symbol": "Engine.DeclareDefeat",
+      "params": [
+        { "name": "reason", "type": "string", "default": "防线失守，任务失败。" }
+      ]
+    },
+    {
+      "id": "action.camera_focus", "kind": "action", "category": "Camera",
+      "display_template": "镜头平滑移动到 ({0}, {1})，距离 {2}，水平角 {3}°，俯角 {4}°，用时 {5} 秒",
+      "lua_symbol": "Engine.CameraFocus",
+      "params": [
+        { "name": "x", "type": "number", "default": "32.0", "point_xy": true },
+        { "name": "y", "type": "number", "default": "32.0", "point_xy": true },
+        { "name": "distance", "type": "number", "default": "22.0" },
+        { "name": "yaw_deg", "type": "number", "default": "0.0" },
+        { "name": "pitch_deg", "type": "number", "default": "48.0" },
+        { "name": "duration", "type": "number", "default": "0.6" }
+      ]
+    },
+    {
+      "id": "action.camera_focus_unit", "kind": "action", "category": "Camera",
+      "display_template": "镜头平滑跟随单位 {0}，距离 {1}，用时 {2} 秒", "lua_symbol": "Engine.CameraFocusUnit",
+      "params": [
+        { "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "distance", "type": "number", "default": "18.0" },
+        { "name": "duration", "type": "number", "default": "0.6" }
+      ]
+    },
+    {
+      "id": "action.camera_reset", "kind": "action", "category": "Camera",
+      "display_template": "重置镜头回默认视角，用时 {0} 秒", "lua_symbol": "Engine.CameraReset",
+      "params": [{ "name": "duration", "type": "number", "default": "0.6" }]
+    },
+    {
+      "id": "action.camera_preset", "kind": "action", "category": "Camera",
+      "display_template": "播放镜头预设 {0}", "lua_symbol": "Engine.PlayCameraPreset",
+      "params": [{ "name": "preset_id", "type": "string", "default": "cam.intro" }]
+    },
+    {
+      "id": "action.trigger_run", "kind": "action", "category": "Trigger",
+      "display_template": "立即运行触发器 {0}", "lua_symbol": "Engine.RunTrigger",
+      "params": [{ "name": "trigger_id", "type": "string", "default": "trig.second_wave" }]
+    },
+    {
+      "id": "action.trigger_enable", "kind": "action", "category": "Trigger",
+      "display_template": "启用触发器 {0}", "lua_symbol": "Engine.EnableTrigger",
+      "params": [
+        { "name": "trigger_id", "type": "string", "default": "trig.second_wave" },
+        { "name": "enabled", "type": "bool", "default": "true" }
+      ]
+    },
+    {
+      "id": "action.trigger_disable", "kind": "action", "category": "Trigger",
+      "display_template": "禁用触发器 {0}", "lua_symbol": "Engine.DisableTrigger",
+      "params": [
+        { "name": "trigger_id", "type": "string", "default": "trig.second_wave" },
+        { "name": "enabled", "type": "bool", "default": "false" }
+      ]
+    },
+    {
+      "id": "action.region_add", "kind": "action", "category": "Region",
+      "display_template": "创建/更新矩形区域 {0}（名称 {1}）为 ({2}, {3}) 到 ({4}, {5})", "lua_symbol": "Engine.AddRegion",
+      "params": [
+        { "name": "region_id", "type": "string", "default": "region.dynamic" },
+        { "name": "name", "type": "string", "default": "动态区域" },
+        { "name": "min_x", "type": "number", "default": "24.0", "point_xy": true },
+        { "name": "min_y", "type": "number", "default": "24.0", "point_xy": true },
+        { "name": "max_x", "type": "number", "default": "32.0", "point_xy": true },
+        { "name": "max_y", "type": "number", "default": "32.0", "point_xy": true }
+      ]
+    },
+    {
+      "id": "action.region_remove", "kind": "action", "category": "Region",
+      "display_template": "删除区域 {0}", "lua_symbol": "Engine.RemoveRegion",
+      "params": [{ "name": "region_id", "type": "string", "default": "region.dynamic" }]
+    },
+    {
+      "id": "action.ui_message", "kind": "action", "category": "UI",
+      "display_template": "在屏幕中央显示提示“{0}”，持续 {1} 秒", "lua_symbol": "Engine.ShowHudMessage",
+      "params": [
+        { "name": "text", "type": "string", "default": "任务完成！" },
+        { "name": "duration", "type": "number", "default": "3.0" }
+      ]
+    },
+    {
+      "id": "action.ui_leaderboard", "kind": "action", "category": "UI",
+      "display_template": "显示排行榜“{0}”，条目为 {1}", "lua_symbol": "Engine.SetLeaderboard",
+      "params": [
+        { "name": "title", "type": "string", "default": "击杀排行榜" },
+        { "name": "rows", "type": "string", "default": "玩家1:0,玩家2:0" }
+      ]
+    },
+    {
+      "id": "action.ui_leaderboard_hide", "kind": "action", "category": "UI",
+      "display_template": "隐藏排行榜", "lua_symbol": "Engine.HideLeaderboard", "params": []
+    },
+    {
+      "id": "action.ui_close_dialogue", "kind": "action", "category": "UI",
+      "display_template": "关闭当前对话窗口", "lua_symbol": "Engine.CloseDialogue", "params": []
+    },
+    {
+      "id": "action.campaign_advance", "kind": "action", "category": "Campaign",
+      "display_template": "战役：进入下一章", "lua_symbol": "Engine.CampaignAdvance", "params": []
+    },
+    {
+      "id": "action.campaign_set_variable", "kind": "action", "category": "Campaign",
+      "display_template": "战役：设置跨图变量 {0} = {1}", "lua_symbol": "Engine.SetCampaignVariable",
+      "params": [
+        { "name": "name", "type": "string", "default": "campaign_flag" },
+        { "name": "value", "type": "string", "default": "1" }
+      ]
+    },
+    {
+      "id": "expr.campaign_variable", "kind": "expr", "category": "Campaign", "return_type": "string",
+      "display_template": "战役变量 {0}", "lua_symbol": "Engine.GetCampaignVariable",
+      "params": [{ "name": "name", "type": "string", "default": "campaign_flag" }]
+    },
+    {
+      "id": "expr.terrain_blight", "kind": "expr", "category": "Terrain", "return_type": "bool",
+      "display_template": "坐标 ({0},{1}) 是否为腐蚀地表", "lua_symbol": "Engine.IsBlightedAt",
+      "params": [
+        { "name": "x", "type": "number", "default": "0", "point_xy": true },
+        { "name": "y", "type": "number", "default": "0", "point_xy": true }
+      ]
+    },
+    {
+      "id": "expr.trigger_enabled", "kind": "expr", "category": "Trigger", "return_type": "bool",
+      "display_template": "触发器 {0} 是否启用", "lua_symbol": "Engine.IsTriggerEnabled",
+      "params": [{ "name": "trigger_id", "type": "string", "default": "trig.second_wave" }]
+    },
+    {
+      "id": "expr.target_unit", "kind": "expr", "category": "Unit", "return_type": "unit",
+      "display_template": "事件的目标单位", "lua_symbol": "Engine.GetTargetUnit", "params": []
+    },
+    {
+      "id": "expr.triggering_player", "kind": "expr", "category": "Player", "return_type": "number",
+      "display_template": "触发事件的玩家编号", "lua_symbol": "Engine.GetTriggeringPlayer", "params": []
+    },
+    {
+      "id": "expr.entered_region", "kind": "expr", "category": "Region", "return_type": "string",
+      "display_template": "事件区域的 ID", "lua_symbol": "Engine.GetEnteredRegion", "params": []
+    },
+    {
+      "id": "expr.cast_target_x", "kind": "expr", "category": "Ability", "return_type": "number",
+      "display_template": "施法目标点的 X", "lua_symbol": "Engine.GetCastTargetX", "params": []
+    },
+    {
+      "id": "expr.cast_target_y", "kind": "expr", "category": "Ability", "return_type": "number",
+      "display_template": "施法目标点的 Y", "lua_symbol": "Engine.GetCastTargetY", "params": []
+    },
+    {
+      "id": "expr.unit_max_hp", "kind": "expr", "category": "Unit", "return_type": "number",
+      "display_template": "单位 {0} 的最大生命值", "lua_symbol": "Engine.GetUnitMaxHP",
+      "params": [{ "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" }]
+    },
+    {
+      "id": "expr.unit_mana", "kind": "expr", "category": "Unit", "return_type": "number",
+      "display_template": "单位 {0} 的当前魔法值", "lua_symbol": "Engine.GetUnitMana",
+      "params": [{ "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" }]
+    },
+    {
+      "id": "expr.unit_max_mana", "kind": "expr", "category": "Unit", "return_type": "number",
+      "display_template": "单位 {0} 的最大魔法值", "lua_symbol": "Engine.GetUnitMaxMana",
+      "params": [{ "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" }]
+    },
+    {
+      "id": "expr.unit_dps", "kind": "expr", "category": "Unit", "return_type": "number",
+      "display_template": "单位 {0} 的每秒伤害", "lua_symbol": "Engine.GetUnitDps",
+      "params": [{ "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" }]
+    },
+    {
+      "id": "expr.unit_ai_state", "kind": "expr", "category": "Unit", "return_type": "string",
+      "display_template": "单位 {0} 的 AI 状态", "lua_symbol": "Engine.GetUnitAIState",
+      "params": [{ "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" }]
+    },
+    {
+      "id": "expr.unit_combo_points", "kind": "expr", "category": "Unit", "return_type": "number",
+      "display_template": "单位 {0} 的连击点", "lua_symbol": "Engine.GetUnitComboPoints",
+      "params": [{ "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" }]
+    },
+    {
+      "id": "expr.unit_resource_type", "kind": "expr", "category": "Unit", "return_type": "string",
+      "display_template": "单位 {0} 的资源类型", "lua_symbol": "Engine.GetUnitResourceType",
+      "params": [{ "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" }]
+    },
+    {
+      "id": "expr.is_unit_alive", "kind": "expr", "category": "Unit", "return_type": "bool",
+      "display_template": "单位 {0} 是否存活", "lua_symbol": "Engine.IsUnitAlive",
+      "params": [{ "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" }]
+    },
+    {
+      "id": "expr.is_unit_polymorphed", "kind": "expr", "category": "Unit", "return_type": "bool",
+      "display_template": "单位 {0} 是否处于变形", "lua_symbol": "Engine.IsUnitPolymorphed",
+      "params": [{ "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" }]
+    },
+    {
+      "id": "expr.is_unit_rooted", "kind": "expr", "category": "Unit", "return_type": "bool",
+      "display_template": "单位 {0} 是否被定身", "lua_symbol": "Engine.IsUnitRooted",
+      "params": [{ "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" }]
+    },
+    {
+      "id": "expr.hero_class", "kind": "expr", "category": "Hero", "return_type": "string",
+      "display_template": "单位 {0} 的英雄职业", "lua_symbol": "Engine.GetHeroClass",
+      "params": [{ "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" }]
+    },
+    {
+      "id": "expr.has_item", "kind": "expr", "category": "Item", "return_type": "bool",
+      "display_template": "单位 {0} 是否携带物品 {1}", "lua_symbol": "Engine.HasItem",
+      "params": [
+        { "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "item_id", "type": "string", "default": "item.base.potion_hp" }
+      ]
+    },
+    {
+      "id": "expr.item_rarity", "kind": "expr", "category": "Item", "return_type": "number",
+      "display_template": "物品 {0} 的品级", "lua_symbol": "Engine.GetItemRarity",
+      "params": [{ "name": "item_id", "type": "string", "default": "item.base.sword_1h" }]
+    },
+    {
+      "id": "expr.item_level", "kind": "expr", "category": "Item", "return_type": "number",
+      "display_template": "物品 {0} 的物品等级", "lua_symbol": "Engine.GetItemLevel",
+      "params": [{ "name": "item_id", "type": "string", "default": "item.base.sword_1h" }]
+    },
+    {
+      "id": "expr.talent_rank", "kind": "expr", "category": "Hero", "return_type": "number",
+      "display_template": "单位 {0} 的天赋 {1} 等级", "lua_symbol": "Engine.GetTalentRank",
+      "params": [
+        { "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "talent_id", "type": "string", "default": "talent.base.iron_will" }
+      ]
+    },
+    {
+      "id": "expr.active_set_pieces", "kind": "expr", "category": "Item", "return_type": "number",
+      "display_template": "单位 {0} 的套装 {1} 已激活件数", "lua_symbol": "Engine.GetActiveSetPieces",
+      "params": [
+        { "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "set_id", "type": "string", "default": "set.base.frostwolf" }
+      ]
+    },
+    {
+      "id": "expr.upgrade_level", "kind": "expr", "category": "Player", "return_type": "number",
+      "display_template": "玩家 {0} 的科技 {1} 等级", "lua_symbol": "Engine.GetUpgradeLevel",
+      "params": [
+        { "name": "player", "type": "number", "default": "1" },
+        { "name": "upgrade_id", "type": "string", "default": "upgrade.base.iron_swords" }
+      ]
+    },
+    {
+      "id": "expr.food_used", "kind": "expr", "category": "Player", "return_type": "number",
+      "display_template": "玩家 {0} 已用人口", "lua_symbol": "Engine.GetFoodUsed",
+      "params": [{ "name": "player", "type": "number", "default": "1" }]
+    },
+    {
+      "id": "expr.food_cap", "kind": "expr", "category": "Player", "return_type": "number",
+      "display_template": "玩家 {0} 的人口上限", "lua_symbol": "Engine.GetFoodCap",
+      "params": [{ "name": "player", "type": "number", "default": "1" }]
+    },
+    {
+      "id": "expr.collision_count", "kind": "expr", "category": "Game", "return_type": "number",
+      "display_template": "本帧碰撞接触数量", "lua_symbol": "Engine.GetCollisionCount", "params": []
+    },
+    {
+      "id": "expr.dungeon_killed", "kind": "expr", "category": "Game", "return_type": "number",
+      "display_template": "地下城已击杀怪物数", "lua_symbol": "Engine.GetDungeonProgress", "params": []
+    },
+    {
+      "id": "expr.dungeon_total", "kind": "expr", "category": "Game", "return_type": "number",
+      "display_template": "地下城怪物总数", "lua_symbol": "Engine.GetDungeonTotalCount", "params": []
+    },
+    {
+      "id": "expr.region_center_x", "kind": "expr", "category": "Region", "return_type": "number",
+      "display_template": "区域 {0} 的中心 X", "lua_symbol": "Engine.GetRegionCenterX",
+      "params": [{ "name": "region_id", "type": "string", "default": "region.goal" }]
+    },
+    {
+      "id": "expr.region_center_y", "kind": "expr", "category": "Region", "return_type": "number",
+      "display_template": "区域 {0} 的中心 Y", "lua_symbol": "Engine.GetRegionCenterY",
+      "params": [{ "name": "region_id", "type": "string", "default": "region.goal" }]
+    },
+    {
+      "id": "expr.tick_count", "kind": "expr", "category": "Game", "return_type": "number",
+      "display_template": "当前逻辑帧编号", "lua_symbol": "Engine.GetTickCount", "params": []
+    },
+    {
+      "id": "expr.random_float", "kind": "expr", "category": "Game", "return_type": "number",
+      "display_template": "在 [{0}, {1}] 内的确定性随机小数", "lua_symbol": "Engine.RandomFloat",
+      "params": [
+        { "name": "min", "type": "number", "default": "0.0" },
+        { "name": "max", "type": "number", "default": "1.0" }
+      ]
+    },
+    {
+      "id": "action.unit_group_create", "kind": "action", "category": "Unit Group",
+      "display_template": "创建/清空单位组 {0}", "lua_symbol": "Engine.CreateUnitGroup",
+      "params": [{ "name": "group", "type": "string", "default": "g" }]
+    },
+    {
+      "id": "action.unit_group_add", "kind": "action", "category": "Unit Group",
+      "display_template": "把单位 {1} 加入单位组 {0}", "lua_symbol": "Engine.UnitGroupAdd",
+      "params": [
+        { "name": "group", "type": "string", "default": "g" },
+        { "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" }
+      ]
+    },
+    {
+      "id": "action.unit_group_remove", "kind": "action", "category": "Unit Group",
+      "display_template": "把单位 {1} 移出单位组 {0}", "lua_symbol": "Engine.UnitGroupRemove",
+      "params": [
+        { "name": "group", "type": "string", "default": "g" },
+        { "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" }
+      ]
+    },
+    {
+      "id": "action.unit_group_clear", "kind": "action", "category": "Unit Group",
+      "display_template": "清空单位组 {0}", "lua_symbol": "Engine.UnitGroupClear",
+      "params": [{ "name": "group", "type": "string", "default": "g" }]
+    },
+    {
+      "id": "action.unit_group_add_in_range", "kind": "action", "category": "Unit Group",
+      "display_template": "把 ({1}, {2}) 半径 {3} 内属于玩家 {4} 的单位加入单位组 {0}",
+      "lua_symbol": "Engine.UnitGroupAddInRange",
+      "params": [
+        { "name": "group", "type": "string", "default": "g" },
+        { "name": "x", "type": "number", "default": "0.0", "point_xy": true },
+        { "name": "y", "type": "number", "default": "0.0", "point_xy": true },
+        { "name": "radius", "type": "number", "default": "600.0" },
+        { "name": "owner", "type": "number", "default": "-1" }
+      ]
+    },
+    {
+      "id": "expr.unit_group_units", "kind": "expr", "category": "Unit Group", "return_type": "unit_list",
+      "display_template": "单位组 {0} 的单位列表", "lua_symbol": "Engine.GetUnitGroup",
+      "params": [{ "name": "group", "type": "string", "default": "g" }]
+    },
+    {
+      "id": "expr.unit_group_count", "kind": "expr", "category": "Unit Group", "return_type": "number",
+      "display_template": "单位组 {0} 的单位数量", "lua_symbol": "Engine.GetUnitGroupCount",
+      "params": [{ "name": "group", "type": "string", "default": "g" }]
+    },
+    {
+      "id": "action.ai_set_profile", "kind": "action", "category": "AI",
+      "display_template": "设置单位 {0} 的 AI 档案为 {1}", "lua_symbol": "Engine.SetAIProfile",
+      "params": [
+        { "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "profile", "type": "string", "default": "guard_leash" }
+      ]
+    },
+    {
+      "id": "action.ai_set_script", "kind": "action", "category": "AI",
+      "display_template": "绑定单位 {0} 的自定义 AI 脚本标签为 {1}", "lua_symbol": "Engine.SetUnitAIScript",
+      "params": [
+        { "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "script_tag", "type": "string", "default": "custom_boss_ai" }
+      ]
+    },
+    {
+      "id": "action.ai_set_state", "kind": "action", "category": "AI",
+      "display_template": "强制单位 {0} 的 AI 状态为 {1}", "lua_symbol": "Engine.SetAIState",
+      "params": [
+        { "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "state", "type": "string", "default": "Combat" }
+      ]
+    },
+    {
+      "id": "action.ai_set_home", "kind": "action", "category": "AI",
+      "display_template": "设置单位 {0} 的 AI 回巢点为 ({1}, {2})", "lua_symbol": "Engine.SetAIHome",
+      "params": [
+        { "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "x", "type": "number", "default": "20.0", "point_xy": true },
+        { "name": "y", "type": "number", "default": "20.0", "point_xy": true }
+      ]
+    },
+    {
+      "id": "action.ai_set_leash_range", "kind": "action", "category": "AI",
+      "display_template": "设置单位 {0} 的 AI 拉脱距离为 {1}", "lua_symbol": "Engine.SetAILeashRange",
+      "params": [
+        { "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "range", "type": "number", "default": "14.0" }
+      ]
+    },
+    {
+      "id": "action.ai_set_flee_ratio", "kind": "action", "category": "AI",
+      "display_template": "设置单位 {0} 的残血逃跑血量比例为 {1}", "lua_symbol": "Engine.SetAIFleeHpRatio",
+      "params": [
+        { "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "ratio", "type": "number", "default": "0.25" }
+      ]
+    },
+    {
+      "id": "action.ai_set_enraged", "kind": "action", "category": "AI",
+      "display_template": "设置单位 {0} 的 AI 狂暴状态为 {1}", "lua_symbol": "Engine.SetAIEnraged",
+      "params": [
+        { "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "enraged", "type": "bool", "default": "true" }
+      ]
+    },
+    {
+      "id": "action.ai_add_threat", "kind": "action", "category": "AI",
+      "display_template": "给单位 {0} 增加来自 {1} 的仇恨值 {2}", "lua_symbol": "Engine.AddThreat",
+      "params": [
+        { "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "attacker", "type": "unit", "default": "Engine.GetAttackingUnit()" },
+        { "name": "amount", "type": "number", "default": "100.0" }
+      ]
+    },
+    {
+      "id": "action.ai_clear_threat", "kind": "action", "category": "AI",
+      "display_template": "清空单位 {0} 的仇恨表", "lua_symbol": "Engine.ClearThreat",
+      "params": [{ "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" }]
+    },
+    {
+      "id": "action.ai_set_target", "kind": "action", "category": "AI",
+      "display_template": "设置单位 {0} 的攻击目标为 {1}", "lua_symbol": "Engine.SetUnitTarget",
+      "params": [
+        { "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "target", "type": "unit", "default": "Engine.GetTargetUnit()" }
+      ]
+    },
+    {
+      "id": "action.ai_cast_slot_on_unit", "kind": "action", "category": "AI",
+      "display_template": "令单位 {0} 对目标 {2} 释放第 {1} 号技能栏技能", "lua_symbol": "Engine.CastAbilitySlotOnUnit",
+      "params": [
+        { "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "slot", "type": "number", "default": "0" },
+        { "name": "target", "type": "unit", "default": "Engine.GetTargetUnit()" }
+      ]
+    },
+    {
+      "id": "action.ai_auto_cast", "kind": "action", "category": "AI",
+      "display_template": "令单位 {0} 对目标 {1} 执行内置智能选技施法", "lua_symbol": "Engine.AutoCastAbilities",
+      "params": [
+        { "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "target", "type": "unit", "default": "Engine.GetTargetUnit()" }
+      ]
+    },
+    {
+      "id": "action.ai_hero_auto_manage", "kind": "action", "category": "AI",
+      "display_template": "对英雄 {0} 执行内置自动加点/换装/用药", "lua_symbol": "Engine.HeroAutoManage",
+      "params": [{ "name": "hero", "type": "unit", "default": "Engine.GetTriggeringUnit()" }]
+    },
+    {
+      "id": "action.ai_set_hero_auto", "kind": "action", "category": "AI",
+      "display_template": "设置玩家 {0} 的英雄自动托管为 {1}", "lua_symbol": "Engine.SetHeroAutoAI",
+      "params": [
+        { "name": "player", "type": "number", "default": "1" },
+        { "name": "enabled", "type": "bool", "default": "true" }
+      ]
+    },
+    {
+      "id": "expr.ai_profile", "kind": "expr", "category": "AI", "return_type": "string",
+      "display_template": "单位 {0} 的 AI 档案名", "lua_symbol": "Engine.GetAIProfile",
+      "params": [{ "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" }]
+    },
+    {
+      "id": "expr.ai_script", "kind": "expr", "category": "AI", "return_type": "string",
+      "display_template": "单位 {0} 绑定的 AI 脚本标签", "lua_symbol": "Engine.GetUnitAIScript",
+      "params": [{ "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" }]
+    },
+    {
+      "id": "expr.ai_home_x", "kind": "expr", "category": "AI", "return_type": "number",
+      "display_template": "单位 {0} 的 AI 回巢点 X", "lua_symbol": "Engine.GetAIHomeX",
+      "params": [{ "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" }]
+    },
+    {
+      "id": "expr.ai_home_y", "kind": "expr", "category": "AI", "return_type": "number",
+      "display_template": "单位 {0} 的 AI 回巢点 Y", "lua_symbol": "Engine.GetAIHomeY",
+      "params": [{ "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" }]
+    },
+    {
+      "id": "expr.ai_leash_range", "kind": "expr", "category": "AI", "return_type": "number",
+      "display_template": "单位 {0} 的 AI 拉脱距离", "lua_symbol": "Engine.GetAILeashRange",
+      "params": [{ "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" }]
+    },
+    {
+      "id": "expr.ai_is_enraged", "kind": "expr", "category": "AI", "return_type": "bool",
+      "display_template": "单位 {0} 是否处于狂暴状态", "lua_symbol": "Engine.IsAIEnraged",
+      "params": [{ "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" }]
+    },
+    {
+      "id": "expr.ai_threat", "kind": "expr", "category": "AI", "return_type": "number",
+      "display_template": "攻击者 {1} 在单位 {0} 仇恨表中的数值", "lua_symbol": "Engine.GetThreat",
+      "params": [
+        { "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "attacker", "type": "unit", "default": "Engine.GetAttackingUnit()" }
+      ]
+    },
+    {
+      "id": "expr.ai_threat_target", "kind": "expr", "category": "AI", "return_type": "unit",
+      "display_template": "单位 {0} 的当前仇恨目标", "lua_symbol": "Engine.GetThreatTarget",
+      "params": [{ "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" }]
+    },
+    {
+      "id": "expr.unit_target", "kind": "expr", "category": "AI", "return_type": "unit",
+      "display_template": "单位 {0} 的当前攻击目标", "lua_symbol": "Engine.GetUnitTarget",
+      "params": [{ "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" }]
+    },
+    {
+      "id": "expr.unit_attack_range", "kind": "expr", "category": "AI", "return_type": "number",
+      "display_template": "单位 {0} 的攻击距离", "lua_symbol": "Engine.GetUnitAttackRange",
+      "params": [{ "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" }]
+    },
+    {
+      "id": "expr.unit_acquire_range", "kind": "expr", "category": "AI", "return_type": "number",
+      "display_template": "单位 {0} 的索敌距离", "lua_symbol": "Engine.GetUnitAcquireRange",
+      "params": [{ "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" }]
+    },
+    {
+      "id": "expr.ai_find_nearest_enemy", "kind": "expr", "category": "AI", "return_type": "unit",
+      "display_template": "单位 {0} 半径 {1} 内最近的可见敌人", "lua_symbol": "Engine.FindNearestEnemy",
+      "params": [
+        { "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "radius", "type": "number", "default": "14.0" }
+      ]
+    },
+    {
+      "id": "expr.ai_enemies_in_range", "kind": "expr", "category": "AI", "return_type": "unit_list",
+      "display_template": "单位 {0} 半径 {1} 内的全部可见敌人列表", "lua_symbol": "Engine.GetEnemiesInRange",
+      "params": [
+        { "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "radius", "type": "number", "default": "14.0" }
+      ]
+    },
+    {
+      "id": "expr.is_unit_stunned", "kind": "expr", "category": "AI", "return_type": "bool",
+      "display_template": "单位 {0} 是否被眩晕", "lua_symbol": "Engine.IsUnitStunned",
+      "params": [{ "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" }]
+    },
+    {
+      "id": "expr.is_unit_silenced", "kind": "expr", "category": "AI", "return_type": "bool",
+      "display_template": "单位 {0} 是否被沉默", "lua_symbol": "Engine.IsUnitSilenced",
+      "params": [{ "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" }]
+    },
+    {
+      "id": "expr.is_unit_casting", "kind": "expr", "category": "AI", "return_type": "bool",
+      "display_template": "单位 {0} 是否正在施法/引导", "lua_symbol": "Engine.IsUnitCasting",
+      "params": [{ "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" }]
+    },
+    {
+      "id": "expr.unit_ability_count", "kind": "expr", "category": "AI", "return_type": "number",
+      "display_template": "单位 {0} 的技能栏数量", "lua_symbol": "Engine.GetUnitAbilityCount",
+      "params": [{ "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" }]
+    },
+    {
+      "id": "expr.unit_ability_id", "kind": "expr", "category": "AI", "return_type": "string",
+      "display_template": "单位 {0} 第 {1} 号技能的原型 ID", "lua_symbol": "Engine.GetUnitAbilityId",
+      "params": [
+        { "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "slot", "type": "number", "default": "0" }
+      ]
+    },
+    {
+      "id": "expr.unit_ability_cooldown", "kind": "expr", "category": "AI", "return_type": "number",
+      "display_template": "单位 {0} 第 {1} 号技能剩余冷却(秒)", "lua_symbol": "Engine.GetUnitAbilityCooldown",
+      "params": [
+        { "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "slot", "type": "number", "default": "0" }
+      ]
+    },
+    {
+      "id": "expr.is_ability_ready", "kind": "expr", "category": "AI", "return_type": "bool",
+      "display_template": "单位 {0} 第 {1} 号技能是否就绪", "lua_symbol": "Engine.IsAbilityReady",
+      "params": [
+        { "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "slot", "type": "number", "default": "0" }
+      ]
+    },
+    {
+      "id": "expr.unit_order", "kind": "expr", "category": "AI", "return_type": "string",
+      "display_template": "单位 {0} 的当前命令类型", "lua_symbol": "Engine.GetUnitOrder",
+      "params": [{ "name": "unit", "type": "unit", "default": "Engine.GetTriggeringUnit()" }]
+    },
+    {
+      "id": "expr.is_hero_auto_ai", "kind": "expr", "category": "AI", "return_type": "bool",
+      "display_template": "玩家 {0} 的英雄自动托管是否开启", "lua_symbol": "Engine.IsHeroAutoAI",
+      "params": [{ "name": "player", "type": "number", "default": "1" }]
+    },
+    {
+      "id": "expr.player_handicap", "kind": "expr", "category": "玩家", "return_type": "number",
+      "display_template": "玩家 {0} 的难度百分比", "lua_symbol": "Engine.GetPlayerHandicap",
+      "params": [{ "name": "player", "type": "number", "default": "1" }]
+    },
+    {
+      "id": "expr.player_race", "kind": "expr", "category": "玩家", "return_type": "string",
+      "display_template": "玩家 {0} 的种族", "lua_symbol": "Engine.GetPlayerRace",
+      "params": [{ "name": "player", "type": "number", "default": "1" }]
+    },
+    {
+      "id": "action.add_reputation", "kind": "action", "category": "声望",
+      "display_template": "为玩家 {0} 的阵营 {1} 增加 {2} 点声望", "lua_symbol": "Engine.AddReputation",
+      "params": [
+        { "name": "player", "type": "number", "default": "1" },
+        { "name": "faction_id", "type": "string", "default": "faction.wow.argent_dawn" },
+        { "name": "delta", "type": "number", "default": "150" }
+      ]
+    },
+    {
+      "id": "action.set_reputation", "kind": "action", "category": "声望",
+      "display_template": "设置玩家 {0} 的阵营 {1} 声望为 {2}", "lua_symbol": "Engine.SetReputation",
+      "params": [
+        { "name": "player", "type": "number", "default": "1" },
+        { "name": "faction_id", "type": "string", "default": "faction.wow.scarlet" },
+        { "name": "value", "type": "number", "default": "0" }
+      ]
+    },
+    {
+      "id": "action.learn_mount", "kind": "action", "category": "坐骑",
+      "display_template": "让玩家 {0} 解锁坐骑 {1}", "lua_symbol": "Engine.LearnMount",
+      "params": [
+        { "name": "player", "type": "number", "default": "1" },
+        { "name": "mount_id", "type": "string", "default": "mount.wow.steed" }
+      ]
+    },
+    {
+      "id": "action.toggle_mount", "kind": "action", "category": "坐骑",
+      "display_template": "令英雄 {0} 召唤/收起坐骑 {1}（留空=切换默认坐骑）", "lua_symbol": "Engine.ToggleMount",
+      "params": [
+        { "name": "hero", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "mount_id", "type": "string", "default": "" }
+      ]
+    },
+    {
+      "id": "action.dismount", "kind": "action", "category": "坐骑",
+      "display_template": "令英雄 {0} 下坐骑", "lua_symbol": "Engine.Dismount",
+      "params": [{ "name": "hero", "type": "unit", "default": "Engine.GetTriggeringUnit()" }]
+    },
+    {
+      "id": "action.learn_glyph", "kind": "action", "category": "雕文符文",
+      "display_template": "令英雄 {0} 学会雕文 {1}", "lua_symbol": "Engine.LearnGlyph",
+      "params": [
+        { "name": "hero", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "glyph_id", "type": "string", "default": "glyph.wow.major_frostbolt" }
+      ]
+    },
+    {
+      "id": "action.inscribe_glyph", "kind": "action", "category": "雕文符文",
+      "display_template": "令英雄 {0} 的雕文槽 {1} 铭刻雕文 {2}（留空=取下）", "lua_symbol": "Engine.InscribeGlyph",
+      "params": [
+        { "name": "hero", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "slot", "type": "number", "default": "0" },
+        { "name": "glyph_id", "type": "string", "default": "glyph.wow.major_frostbolt" }
+      ]
+    },
+    {
+      "id": "action.socket_rune", "kind": "action", "category": "雕文符文",
+      "display_template": "为英雄 {0} 的装备栏 {1} 镶嵌符文 {2}", "lua_symbol": "Engine.SocketRune",
+      "params": [
+        { "name": "hero", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "equip_slot", "type": "number", "default": "0" },
+        { "name": "rune_id", "type": "string", "default": "rune.wow.ruby" }
+      ]
+    },
+    {
+      "id": "action.remove_rune", "kind": "action", "category": "雕文符文",
+      "display_template": "取下英雄 {0} 装备栏 {1} 的符文孔 {2} 的符文", "lua_symbol": "Engine.RemoveRune",
+      "params": [
+        { "name": "hero", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "equip_slot", "type": "number", "default": "0" },
+        { "name": "socket", "type": "number", "default": "0" }
+      ]
+    },
+    {
+      "id": "expr.reputation_value", "kind": "expr", "category": "声望", "return_type": "number",
+      "display_template": "玩家 {0} 的阵营 {1} 声望值", "lua_symbol": "Engine.GetReputation",
+      "params": [
+        { "name": "player", "type": "number", "default": "1" },
+        { "name": "faction_id", "type": "string", "default": "faction.wow.argent_dawn" }
+      ]
+    },
+    {
+      "id": "expr.reputation_standing", "kind": "expr", "category": "声望", "return_type": "number",
+      "display_template": "玩家 {0} 的阵营 {1} 声望阶层(0仇恨~7崇拜)", "lua_symbol": "Engine.GetReputationStanding",
+      "params": [
+        { "name": "player", "type": "number", "default": "1" },
+        { "name": "faction_id", "type": "string", "default": "faction.wow.argent_dawn" }
+      ]
+    },
+    {
+      "id": "expr.has_mount", "kind": "expr", "category": "坐骑", "return_type": "bool",
+      "display_template": "玩家 {0} 是否已解锁坐骑 {1}", "lua_symbol": "Engine.HasMount",
+      "params": [
+        { "name": "player", "type": "number", "default": "1" },
+        { "name": "mount_id", "type": "string", "default": "mount.wow.steed" }
+      ]
+    },
+    {
+      "id": "expr.is_mounted", "kind": "expr", "category": "坐骑", "return_type": "bool",
+      "display_template": "英雄 {0} 是否正在骑乘坐骑", "lua_symbol": "Engine.IsMounted",
+      "params": [{ "name": "hero", "type": "unit", "default": "Engine.GetTriggeringUnit()" }]
+    },
+    {
+      "id": "expr.has_glyph", "kind": "expr", "category": "雕文符文", "return_type": "bool",
+      "display_template": "英雄 {0} 是否已铭刻雕文 {1}", "lua_symbol": "Engine.HasGlyph",
+      "params": [
+        { "name": "hero", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "glyph_id", "type": "string", "default": "glyph.wow.major_frostbolt" }
+      ]
+    },
+    {
+      "id": "expr.has_rune", "kind": "expr", "category": "雕文符文", "return_type": "bool",
+      "display_template": "英雄 {0} 的装备栏 {1} 是否镶嵌有符文", "lua_symbol": "Engine.HasRune",
+      "params": [
+        { "name": "hero", "type": "unit", "default": "Engine.GetTriggeringUnit()" },
+        { "name": "equip_slot", "type": "number", "default": "0" }
+      ]
+    }
+  ]
+}

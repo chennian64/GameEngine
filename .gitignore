@@ -1,0 +1,55 @@
+# --- Build outputs ---
+build/
+out/
+dist/
+target/
+*.exe
+*.dll
+*.lib
+*.pdb
+*.o
+*.obj
+
+# --- Fetched dependencies (CMake FetchContent) ---
+_deps/
+deps/
+
+# --- Generated game assets ---
+# assets/ 全部由 tools/artgen 程序化生成、再由 AssetPackerCli 烘焙，不入库
+/assets/
+*.wmap
+*.glb
+*.gltf
+*.ogg
+*.wav
+*.mp3
+*.wsave
+*.ppm
+
+# --- Editor / runtime local state ---
+imgui.ini
+world_editor_*.json
+world_editor_*.ini
+world_client_settings.json
+*.log
+
+# --- Python tooling ---
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# --- IDE / OS ---
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Backups / scratch ---
+_charfix_backup/
+art_asset_audit_*/
+tmp/

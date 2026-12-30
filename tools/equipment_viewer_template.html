@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>装备属性查看器</title>
+<style>
+:root{
+  --bg:#0e1014; --panel:#171a21; --panel2:#1d2129; --border:#2a2f3a;
+  --fg:#e6e2d8; --dim:#8b8f98; --gold:#ffd100; --green:#22e032;
+  --white:#f2f0e6; --sel:#232833;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--fg);
+  font:14px/1.55 "Segoe UI","Microsoft YaHei",system-ui,sans-serif;
+  display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;gap:8px;align-items:center;padding:10px 14px;
+  background:var(--panel);border-bottom:1px solid var(--border);flex-wrap:wrap}
+h1{font-size:15px;margin:0 10px 0 0;white-space:nowrap;color:var(--gold)}
+input,select{background:#0e1014;color:var(--fg);border:1px solid var(--border);
+  border-radius:6px;padding:6px 8px;font:inherit;outline:none}
+input:focus,select:focus{border-color:var(--gold)}
+input#q{width:220px}
+.count{color:var(--dim);font-size:12px;margin-left:auto;white-space:nowrap}
+main{flex:1;display:flex;min-height:0}
+#list{width:390px;min-width:280px;overflow:auto;border-right:1px solid var(--border);padding:6px}
+#detail{flex:1;overflow:auto;padding:18px 24px}
+.row{display:flex;gap:10px;align-items:center;padding:6px 8px;border-radius:8px;
+  cursor:pointer;border:1px solid transparent}
+.row:hover{background:var(--panel2)}
+.row.sel{background:var(--sel);border-color:var(--gold)}
+.row img{width:38px;height:38px;border-radius:6px;background:#0b0d11;
+  border:1px solid var(--border);object-fit:cover;flex:0 0 auto}
+.row .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .sub{color:var(--dim);font-size:12px;white-space:nowrap}
+.card{max-width:620px;background:linear-gradient(#1a1e26,#12151b);
+  border:1px solid var(--border);border-radius:12px;padding:16px 18px}
+.card .top{display:flex;gap:14px;align-items:flex-start}
+.card .top img.big{width:76px;height:76px;border-radius:10px;border:1px solid var(--border);
+  background:#0b0d11;object-fit:cover;flex:0 0 auto}
+.card .nm{font-size:18px;font-weight:600;line-height:1.3}
+.card .type{color:#ded9c8;font-size:13px;margin-top:2px}
+.card .dim{color:var(--dim);font-size:12px}
+.lines{margin-top:12px;display:flex;flex-direction:column;gap:2px}
+.line{font-size:13.5px}
+.line.white{color:var(--white)}
+.line.green{color:var(--green)}
+.line.gold{color:var(--gold)}
+hr.sep{border:none;border-top:1px solid var(--border);margin:12px 0}
+.extras{display:grid;grid-template-columns:max-content 1fr;gap:3px 14px;font-size:13px}
+.extras .k{color:var(--dim)}
+.extras .v{color:#d8d3c4}
+.setbox{margin-top:12px;padding:10px 12px;border-radius:8px;background:#10141a;
+  border:1px solid var(--border)}
+.setbox .sn{color:var(--gold);font-size:13.5px;font-weight:600;margin-bottom:4px}
+.setbox .tier{font-size:12.5px;color:var(--dim);margin-top:4px}
+.setbox .tier b{color:#cfcabb;font-weight:600}
+.setbox .tier ul{margin:2px 0 0;padding-left:16px;color:var(--green)}
+.setbox .tier li{margin:0}
+.setbox .pieces{margin-top:8px;font-size:12px;color:var(--dim);display:flex;flex-wrap:wrap;gap:6px}
+.setbox .pieces span{padding:1px 6px;border-radius:5px;background:#1b2028;border:1px solid var(--border);cursor:pointer}
+.setbox .pieces span:hover{border-color:var(--gold);color:var(--fg)}
+.setbox .pieces span.here{color:var(--gold);border-color:var(--gold)}
+.preview{margin-top:12px}
+.preview img{max-width:280px;border-radius:10px;border:1px solid var(--border);background:#0b0d11}
+.preview .cap{font-size:12px;color:var(--dim);margin-top:4px}
+.empty{color:var(--dim);padding:30px 6px;text-align:center}
+@media (max-width:860px){
+  main{flex-direction:column}
+  #list{width:auto;border-right:none;border-bottom:1px solid var(--border);max-height:42vh}
+  #detail{padding:14px}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>⚔ 装备属性查看器</h1>
+  <input id="q" placeholder="搜索名称 / ID / 套装…" autocomplete="off">
+  <select id="f-slot"></select>
+  <select id="f-rarity"></select>
+  <select id="f-armor"></select>
+  <select id="f-class"></select>
+  <select id="f-set"></select>
+  <select id="f-pack"></select>
+  <select id="f-sort">
+    <option value="ilvl">装等 ↓</option>
+    <option value="ilvl_asc">装等 ↑</option>
+    <option value="name">名称</option>
+    <option value="rarity">品级 ↓</option>
+  </select>
+  <span class="count" id="count"></span>
+</header>
+<main>
+  <div id="list"></div>
+  <div id="detail"><div class="empty">选择左侧装备查看属性</div></div>
+</main>
+<script>
+const DATA = __DATA_JSON__;
+const RARITY_ORDER = {common:0, uncommon:1, rare:2, epic:3, legendary:4, mythic:5};
+const ITEMS = DATA.items;
+const BY_ID = new Map(ITEMS.map(it => [it.id, it]));
+const SET_MEMBERS = new Map();
+for (const it of ITEMS) {
+  if (!it.setId) continue;
+  if (!SET_MEMBERS.has(it.setId)) SET_MEMBERS.set(it.setId, []);
+  SET_MEMBERS.get(it.setId).push(it);
+}
+
+const $ = s => document.querySelector(s);
+const state = {q:'', slot:'', rarity:'', armor:'', cls:'', set:'', pack:'', sort:'ilvl', sel:null};
+
+function fillSelect(el, entries, allLabel) {
+  const opts = [`<option value="">${allLabel}</option>`];
+  for (const [v, label] of entries) opts.push(`<option value="${v}">${label}</option>`);
+  el.innerHTML = opts.join('');
+}
+
+function initFilters() {
+  const slots = new Set(), rarities = new Set(), armors = new Set(), classes = new Set(), sets = new Set(), packs = new Set();
+  for (const it of ITEMS) {
+    slots.add(it.slot);
+    rarities.add(it.rarity);
+    if (it.armorClass && it.armorClass !== 'none') armors.add(it.armorClass);
+    if (it.classRestriction) classes.add(it.classRestriction);
+    if (it.setId) sets.add(it.setId);
+    packs.add(it.pack);
+  }
+  fillSelect($('#f-slot'), [...slots].sort().map(s => [s, DATA.slots[s] || s]), '全部部位');
+  fillSelect($('#f-rarity'), [...rarities].sort((a,b)=>RARITY_ORDER[b]-RARITY_ORDER[a]).map(r => [r, DATA.rarity[r]?.label || r]), '全部品级');
+  fillSelect($('#f-armor'), [...armors].sort().map(a => [a, DATA.armorClasses[a] || a]), '全部材质');
+  fillSelect($('#f-class'), [...classes].sort().map(c => [c, DATA.classes[c] || c]), '全部职业限制');
+  fillSelect($('#f-set'), [...sets].sort((a,b)=>(DATA.sets[a]?.name||a).localeCompare(DATA.sets[b]?.name||b, 'zh')).map(s => [s, DATA.sets[s]?.name || s]), '全部套装');
+  fillSelect($('#f-pack'), [...packs].map(p => [p, DATA.packs[p] || p]), '全部来源');
+}
+
+function filtered() {
+  const q = state.q.trim().toLowerCase();
+  let out = ITEMS.filter(it => {
+    if (state.slot && it.slot !== state.slot) return false;
+    if (state.rarity && it.rarity !== state.rarity) return false;
+    if (state.armor && it.armorClass !== state.armor) return false;
+    if (state.cls && it.classRestriction !== state.cls) return false;
+    if (state.set && it.setId !== state.set) return false;
+    if (state.pack && it.pack !== state.pack) return false;
+    if (q) {
+      const setName = it.setId ? (DATA.sets[it.setId]?.name || '') : '';
+      const hay = (it.name + ' ' + it.id + ' ' + it.nameEn + ' ' + setName).toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+  if (state.sort === 'ilvl') out.sort((a,b)=> b.ilvl - a.ilvl || a.name.localeCompare(b.name,'zh'));
+  else if (state.sort === 'ilvl_asc') out.sort((a,b)=> a.ilvl - b.ilvl || a.name.localeCompare(b.name,'zh'));
+  else if (state.sort === 'name') out.sort((a,b)=> a.name.localeCompare(b.name,'zh'));
+  else if (state.sort === 'rarity') out.sort((a,b)=> RARITY_ORDER[b.rarity] - RARITY_ORDER[a.rarity] || b.ilvl - a.ilvl);
+  return out;
+}
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function renderList() {
+  const items = filtered();
+  $('#count').textContent = `显示 ${items.length} / ${ITEMS.length} 件`;
+  const list = $('#list');
+  if (!items.length) { list.innerHTML = '<div class="empty">没有匹配的装备</div>'; return; }
+  const rows = items.map(it => {
+    const col = DATA.rarity[it.rarity]?.color || '#d7d7d7';
+    const icon = it.icon ? `<img src="${esc(it.icon)}" alt="" loading="lazy">` : '<img alt="">';
+    return `<div class="row${state.sel === it.id ? ' sel' : ''}" data-id="${esc(it.id)}">
+      ${icon}
+      <div class="nm" style="color:${col}">${esc(it.name)}</div>
+      <div class="sub">装等 ${it.ilvl} · ${esc(DATA.slots[it.slot] || it.slot)}</div>
+    </div>`;
+  });
+  list.innerHTML = rows.join('');
+}
+
+function renderDetail(it) {
+  const r = DATA.rarity[it.rarity] || {label: it.rarity, color: '#d7d7d7'};
+  const icon = it.icon ? `<img class="big" src="${esc(it.icon)}" alt="">` : '';
+  let html = `<div class="card">
+    <div class="top">${icon}
+      <div>
+        <div class="nm" style="color:${r.color}">${esc(it.name)}</div>
+        <div class="type">${esc(it.typeLine)}</div>
+        <div class="dim">物品等级 ${it.ilvl} · 需要等级 Lv.${it.reqLevel} · ${esc(r.label)}</div>
+      </div>
+    </div>
+    <div class="lines">${it.lines.map(l => `<div class="line ${l.c}">${esc(l.t)}</div>`).join('')}</div>`;
+
+  const set = it.setId ? DATA.sets[it.setId] : null;
+  if (set) {
+    const members = SET_MEMBERS.get(it.setId) || [];
+    html += `<div class="setbox"><div class="sn">${esc(set.name)}</div>`;
+    for (const [n, lines] of set.tiers) {
+      html += `<div class="tier"><b>(${n}) 件套：</b><ul>${lines.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
+    }
+    html += `<div class="pieces">套装部件：${members.map(m => `<span class="${m.id === it.id ? 'here' : ''}" data-set-piece="${esc(m.id)}">${esc(m.name)}</span>`).join('')}</div></div>`;
+  }
+
+  if (it.extra && it.extra.length) {
+    html += `<hr class="sep"><div class="extras">${it.extra.map(([k, v]) => `<div class="k">${esc(k)}</div><div class="v">${esc(v)}</div>`).join('')}</div>`;
+  }
+
+  if (it.preview) {
+    html += `<div class="preview"><img src="${esc(it.preview)}" alt="武器模型预览"><div class="cap">武器模型预览</div></div>`;
+  }
+
+  html += `<hr class="sep"><div class="dim">ID: ${esc(it.id)} · 来源: ${esc(it.packLabel || it.pack)}</div></div>`;
+  const detail = $('#detail');
+  detail.innerHTML = html;
+  detail.querySelectorAll('[data-set-piece]').forEach(el => {
+    el.addEventListener('click', () => { selectItem(el.dataset.setPiece); });
+  });
+}
+
+function selectItem(id) {
+  const it = BY_ID.get(id);
+  if (!it) return;
+  state.sel = id;
+  renderList();
+  renderDetail(it);
+  const row = document.querySelector(`.row[data-id="${CSS.escape(id)}"]`);
+  if (row) row.scrollIntoView({block:'nearest'});
+}
+
+function bindEvents() {
+  $('#q').addEventListener('input', e => { state.q = e.target.value; renderList(); });
+  $('#f-slot').addEventListener('change', e => { state.slot = e.target.value; renderList(); });
+  $('#f-rarity').addEventListener('change', e => { state.rarity = e.target.value; renderList(); });
+  $('#f-armor').addEventListener('change', e => { state.armor = e.target.value; renderList(); });
+  $('#f-class').addEventListener('change', e => { state.cls = e.target.value; renderList(); });
+  $('#f-set').addEventListener('change', e => { state.set = e.target.value; renderList(); });
+  $('#f-pack').addEventListener('change', e => { state.pack = e.target.value; renderList(); });
+  $('#f-sort').addEventListener('change', e => { state.sort = e.target.value; renderList(); });
+  $('#list').addEventListener('click', e => {
+    const row = e.target.closest('.row');
+    if (row) selectItem(row.dataset.id);
+  });
+}
+
+initFilters();
+bindEvents();
+renderList();
+if (ITEMS.length) selectItem(ITEMS[0].id);
+</script>
+</body>
+</html>

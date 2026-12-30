@@ -1,0 +1,3885 @@
+{
+  "version": 3,
+  "kinds": {
+    "unit": [
+      {
+        "key": "name_key",
+        "type": "string",
+        "category": "基础信息",
+        "ref_type": "string_key",
+        "default": "str.unit.default"
+      },
+      {
+        "key": "model_kind",
+        "type": "string",
+        "category": "表现",
+        "ref_type": "model",
+        "default": "footman"
+      },
+      {
+        "key": "art_icon",
+        "type": "string",
+        "category": "表现",
+        "default": ""
+      },
+      {
+        "key": "scale",
+        "type": "float",
+        "category": "表现",
+        "min": 0.2,
+        "max": 5.0,
+        "default": 1.0
+      },
+      {
+        "key": "color_hex",
+        "type": "string",
+        "category": "表现",
+        "default": "#4a90e2"
+      },
+      {
+        "key": "max_hp",
+        "type": "float",
+        "category": "生命与魔法",
+        "min": 1.0,
+        "max": 999999.0,
+        "default": 100.0
+      },
+      {
+        "key": "max_mana",
+        "type": "float",
+        "category": "生命与魔法",
+        "min": 0.0,
+        "max": 999999.0,
+        "default": 100.0
+      },
+      {
+        "key": "hp_regen",
+        "type": "float",
+        "category": "生命与魔法",
+        "min": 0.0,
+        "max": 5000.0,
+        "default": 1.0
+      },
+      {
+        "key": "mana_regen",
+        "type": "float",
+        "category": "生命与魔法",
+        "min": 0.0,
+        "max": 5000.0,
+        "default": 1.5
+      },
+      {
+        "key": "primary_attr",
+        "type": "string",
+        "category": "英雄属性",
+        "default": "str"
+      },
+      {
+        "key": "base_str",
+        "type": "float",
+        "category": "英雄属性",
+        "min": 0.0,
+        "max": 9999.0,
+        "default": 10.0
+      },
+      {
+        "key": "base_agi",
+        "type": "float",
+        "category": "英雄属性",
+        "min": 0.0,
+        "max": 9999.0,
+        "default": 10.0
+      },
+      {
+        "key": "base_int",
+        "type": "float",
+        "category": "英雄属性",
+        "min": 0.0,
+        "max": 9999.0,
+        "default": 10.0
+      },
+      {
+        "key": "base_sta",
+        "type": "float",
+        "category": "英雄属性",
+        "min": 0.0,
+        "max": 9999.0,
+        "default": 12.0
+      },
+      {
+        "key": "base_spi",
+        "type": "float",
+        "category": "英雄属性",
+        "min": 0.0,
+        "max": 9999.0,
+        "default": 10.0
+      },
+      {
+        "key": "str_per_level",
+        "type": "float",
+        "category": "英雄属性",
+        "min": 0.0,
+        "max": 500.0,
+        "default": 2.5
+      },
+      {
+        "key": "agi_per_level",
+        "type": "float",
+        "category": "英雄属性",
+        "min": 0.0,
+        "max": 500.0,
+        "default": 1.8
+      },
+      {
+        "key": "int_per_level",
+        "type": "float",
+        "category": "英雄属性",
+        "min": 0.0,
+        "max": 500.0,
+        "default": 2.0
+      },
+      {
+        "key": "sta_per_level",
+        "type": "float",
+        "category": "英雄属性",
+        "min": 0.0,
+        "max": 500.0,
+        "default": 2.6
+      },
+      {
+        "key": "spi_per_level",
+        "type": "float",
+        "category": "英雄属性",
+        "min": 0.0,
+        "max": 500.0,
+        "default": 2.0
+      },
+      {
+        "key": "move_speed",
+        "type": "float",
+        "category": "移动碰撞",
+        "min": 0.0,
+        "max": 30.0,
+        "default": 4.0
+      },
+      {
+        "key": "movement_type",
+        "type": "string",
+        "category": "移动碰撞",
+        "default": "ground",
+        "description": "移动通行类型：ground(地面) / amphibious(两栖，可渡水) / air(飞行，可穿越仅空中、水域与悬崖)"
+      },
+      {
+        "key": "collision_radius",
+        "type": "float",
+        "category": "移动碰撞",
+        "min": 0.1,
+        "max": 5.0,
+        "default": 0.45
+      },
+      {
+        "key": "mass",
+        "type": "float",
+        "category": "移动碰撞",
+        "min": 0.1,
+        "max": 1000.0,
+        "default": 1.0
+      },
+      {
+        "key": "armor",
+        "type": "float",
+        "category": "护甲防御",
+        "min": -50.0,
+        "max": 200.0,
+        "default": 0.0
+      },
+      {
+        "key": "armor_type",
+        "type": "string",
+        "category": "护甲防御",
+        "default": "medium"
+      },
+      {
+        "key": "dodge_chance",
+        "type": "float",
+        "category": "护甲防御",
+        "min": 0.0,
+        "max": 0.75,
+        "default": 0.05
+      },
+      {
+        "key": "magic_resist",
+        "type": "float",
+        "category": "护甲防御",
+        "min": 0.0,
+        "max": 0.9,
+        "default": 0.05
+      },
+      {
+        "key": "resilience",
+        "type": "float",
+        "category": "护甲防御",
+        "min": 0.0,
+        "max": 0.8,
+        "default": 0.0,
+        "description": "PvP 韧性减伤比例（0.25 = PvP 承伤降低 25%，受竞技场上限钳制）"
+      },
+      {
+        "key": "damage_type",
+        "type": "string",
+        "category": "战斗属性",
+        "default": "normal"
+      },
+      {
+        "key": "attack_damage",
+        "type": "float",
+        "category": "战斗属性",
+        "min": 0.0,
+        "max": 99999.0,
+        "default": 12.0
+      },
+      {
+        "key": "attack_range",
+        "type": "float",
+        "category": "战斗属性",
+        "min": 0.5,
+        "max": 30.0,
+        "default": 1.5
+      },
+      {
+        "key": "attack_cooldown",
+        "type": "float",
+        "category": "战斗属性",
+        "min": 0.1,
+        "max": 20.0,
+        "default": 1.2
+      },
+      {
+        "key": "attack_point",
+        "type": "float",
+        "category": "战斗属性",
+        "min": 0.0,
+        "max": 5.0,
+        "default": 0.25
+      },
+      {
+        "key": "acquire_range",
+        "type": "float",
+        "category": "战斗属性",
+        "min": 0.5,
+        "max": 35.0,
+        "default": 7.0
+      },
+      {
+        "key": "crit_chance",
+        "type": "float",
+        "category": "战斗属性",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.05
+      },
+      {
+        "key": "crit_mult",
+        "type": "float",
+        "category": "战斗属性",
+        "min": 1.0,
+        "max": 10.0,
+        "default": 1.75
+      },
+      {
+        "key": "projectile_speed",
+        "type": "float",
+        "category": "战斗属性",
+        "min": 0.0,
+        "max": 60.0,
+        "default": 0.0
+      },
+      {
+        "key": "ai_profile",
+        "type": "string",
+        "category": "怪物AI",
+        "default": "lane_attacker"
+      },
+      {
+        "key": "leash_range",
+        "type": "float",
+        "category": "怪物AI",
+        "min": 2.0,
+        "max": 50.0,
+        "default": 11.0
+      },
+      {
+        "key": "flee_hp_ratio",
+        "type": "float",
+        "category": "怪物AI",
+        "min": 0.0,
+        "max": 0.8,
+        "default": 0.0
+      },
+      {
+        "key": "ai_script",
+        "type": "string",
+        "category": "怪物AI",
+        "default": ""
+      },
+      {
+        "key": "bounty_gold",
+        "type": "int",
+        "category": "奖励",
+        "min": 0,
+        "max": 10000,
+        "default": 10
+      },
+      {
+        "key": "corpse_decay",
+        "type": "float",
+        "category": "奖励",
+        "min": 0.0,
+        "max": 600.0,
+        "default": 30.0
+      },
+      {
+        "key": "bounty_exp",
+        "type": "int",
+        "category": "奖励",
+        "min": 0,
+        "max": 100000,
+        "default": 25
+      },
+      {
+        "key": "loot_table",
+        "type": "string",
+        "category": "怪物掉落",
+        "ref_type": "loot_table",
+        "default": ""
+      },
+      {
+        "key": "inline_drops",
+        "type": "string",
+        "category": "怪物掉落",
+        "default": ""
+      },
+      {
+        "key": "is_enchanter",
+        "type": "bool",
+        "category": "NPC商店",
+        "default": false,
+        "description": "附魔商人：可分解装备为附魔/宝石材料，并消耗材料为英雄附魔、镶嵌宝石"
+      },
+      {
+        "key": "is_shop",
+        "type": "bool",
+        "category": "NPC商店",
+        "default": false
+      },
+      {
+        "key": "shop_items",
+        "type": "string",
+        "category": "NPC商店",
+        "default": ""
+      },
+      {
+        "key": "gold_cost",
+        "type": "int",
+        "category": "RTS建造",
+        "min": 0,
+        "max": 50000,
+        "default": 100
+      },
+      {
+        "key": "lumber_cost",
+        "type": "int",
+        "category": "RTS建造",
+        "min": 0,
+        "max": 50000,
+        "default": 0
+      },
+      {
+        "key": "food_cost",
+        "type": "int",
+        "category": "RTS建造",
+        "min": 0,
+        "max": 20,
+        "default": 0
+      },
+      {
+        "key": "food_provided",
+        "type": "int",
+        "category": "RTS建造",
+        "min": 0,
+        "max": 50,
+        "default": 0
+      },
+      {
+        "key": "build_time",
+        "type": "float",
+        "category": "RTS建造",
+        "min": 0.5,
+        "max": 120.0,
+        "default": 4.0
+      },
+      {
+        "key": "is_worker",
+        "type": "bool",
+        "category": "RTS建造",
+        "default": false
+      },
+      {
+        "key": "is_town_hall",
+        "type": "bool",
+        "category": "RTS建造",
+        "default": false
+      },
+      {
+        "key": "is_gold_mine",
+        "type": "bool",
+        "category": "RTS建造",
+        "default": false
+      },
+      {
+        "key": "train_units",
+        "type": "string",
+        "category": "RTS建造",
+        "default": ""
+      },
+      {
+        "key": "requires_buildings",
+        "type": "string",
+        "category": "RTS科技",
+        "default": ""
+      },
+      {
+        "key": "requires_upgrades",
+        "type": "string",
+        "category": "RTS科技",
+        "default": "",
+        "description": "逗号分隔的前置科技；写 upgrade.id:2 表示需要该科技达到 2 级"
+      },
+      {
+        "key": "is_structure",
+        "type": "bool",
+        "category": "标志",
+        "default": false
+      },
+      {
+        "key": "is_hero",
+        "type": "bool",
+        "category": "标志",
+        "default": false
+      },
+      {
+        "key": "hero_class",
+        "type": "string",
+        "category": "职业系统",
+        "default": ""
+      },
+      {
+        "key": "resource_type",
+        "type": "string",
+        "category": "职业系统",
+        "default": ""
+      },
+      {
+        "key": "armor_class",
+        "type": "string",
+        "category": "护甲防御",
+        "default": "plate"
+      },
+      {
+        "key": "sight_range",
+        "type": "float",
+        "category": "视野",
+        "min": 1.0,
+        "max": 40.0,
+        "default": 10.0
+      },
+      {
+        "key": "has_true_sight",
+        "type": "bool",
+        "category": "视野",
+        "default": false
+      },
+      {
+        "key": "true_sight_range",
+        "type": "float",
+        "category": "视野",
+        "min": 1.0,
+        "max": 30.0,
+        "default": 9.0
+      },
+      {
+        "key": "sfx_attack",
+        "type": "string",
+        "category": "音效",
+        "ref_type": "sound",
+        "default": "sound.base.hit"
+      },
+      {
+        "key": "sfx_death",
+        "type": "string",
+        "category": "音效",
+        "ref_type": "sound",
+        "default": "sound.base.death"
+      },
+      {
+        "key": "voice_set",
+        "type": "string",
+        "category": "音效",
+        "default": "",
+        "description": "单位语音集前缀；例如 footman 会播放 voice.footman.ready/what/yes/attack/death"
+      },
+      {
+        "key": "default_ability",
+        "type": "string",
+        "category": "技能",
+        "ref_type": "ability",
+        "default": ""
+      },
+      {
+        "key": "ability_list",
+        "type": "string",
+        "category": "技能",
+        "default": ""
+      },
+      {
+        "key": "unit_level",
+        "type": "int",
+        "category": "基础信息",
+        "min": 1,
+        "max": 80,
+        "default": 1
+      },
+      {
+        "key": "unit_rank",
+        "type": "string",
+        "category": "基础信息",
+        "default": "normal"
+      },
+      {
+        "key": "boss_phases",
+        "type": "string",
+        "category": "首领机制",
+        "default": "",
+        "description": "Boss 阶段表 CSV：hp阈值|技能ID|横幅文本 以 ; 分隔，例如 0.6|ability.base.war_stomp|Boss 二阶段：大地践踏;0.3||Boss 终极狂暴"
+      },
+      {
+        "key": "boss_enrage_sec",
+        "type": "float",
+        "category": "首领机制",
+        "min": 0.0,
+        "max": 1800.0,
+        "default": 0.0,
+        "description": "狂暴倒计时（秒），0 = 仅使用 50% 血量狂暴"
+      },
+      {
+        "key": "faction_id",
+        "type": "string",
+        "category": "声望",
+        "ref_type": "faction",
+        "default": "",
+        "description": "击杀该单位时给予击杀者的声望阵营 id（空 = 不给声望）"
+      },
+      {
+        "key": "rep_kill_amount",
+        "type": "int",
+        "category": "声望",
+        "min": 0,
+        "max": 5000,
+        "default": 0,
+        "description": "击杀该单位给予的声望值（0 = 不给声望）"
+      }
+    ],
+    "ability": [
+      {
+        "key": "name_key",
+        "type": "string",
+        "category": "基础信息",
+        "ref_type": "string_key",
+        "default": "str.ability.default"
+      },
+      {
+        "key": "target_type",
+        "type": "string",
+        "category": "释放方式",
+        "default": "point_ground"
+      },
+      {
+        "key": "spell_effect",
+        "type": "string",
+        "category": "法术机制",
+        "default": "aoe_damage"
+      },
+      {
+        "key": "damage_school",
+        "type": "string",
+        "category": "伤害学派",
+        "default": "frost"
+      },
+      {
+        "key": "vfx_kind",
+        "type": "string",
+        "category": "视觉特效",
+        "default": "frost_nova"
+      },
+      {
+        "key": "hotkey",
+        "type": "string",
+        "category": "释放方式",
+        "default": "Q"
+      },
+      {
+        "key": "max_level",
+        "type": "int",
+        "category": "等级",
+        "min": 1,
+        "max": 10,
+        "default": 4
+      },
+      {
+        "key": "damage",
+        "type": "float",
+        "category": "数值",
+        "is_leveled": true,
+        "min": 0.0,
+        "max": 99999.0,
+        "default": [
+          60.0,
+          100.0,
+          150.0,
+          210.0
+        ]
+      },
+      {
+        "key": "weapon_dmg_pct",
+        "type": "float",
+        "category": "数值",
+        "min": 0.0,
+        "max": 5.0,
+        "default": 0.0,
+        "description": "武器伤害比例：技能伤害额外附加 主手武器平均挥击伤害 × 该比例（魔兽世界式「100% 武器伤害 + 固定附加」，0 表示纯固定伤害）"
+      },
+      {
+        "key": "coeff_pct",
+        "type": "float",
+        "category": "数值",
+        "min": 0.05,
+        "max": 3.0,
+        "default": 1.0,
+        "description": "技能属性系数倍率：缩放该技能从攻击强度/法术强度获得的加成（1.0 = 基准 0.45 AP / 0.85 SP，单体 1.0、AoE 1/3）"
+      },
+      {
+        "key": "heal",
+        "type": "float",
+        "category": "数值",
+        "is_leveled": true,
+        "min": 0.0,
+        "max": 99999.0,
+        "default": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "key": "mana_cost",
+        "type": "float",
+        "category": "消耗",
+        "is_leveled": true,
+        "min": 0.0,
+        "max": 5000.0,
+        "default": [
+          40.0,
+          55.0,
+          70.0,
+          85.0
+        ]
+      },
+      {
+        "key": "resource_generate",
+        "type": "float",
+        "category": "消耗",
+        "min": 0.0,
+        "max": 5000.0,
+        "default": 0.0
+      },
+      {
+        "key": "combo_delta",
+        "type": "int",
+        "category": "消耗",
+        "min": -5,
+        "max": 5,
+        "default": 0
+      },
+      {
+        "key": "cooldown",
+        "type": "float",
+        "category": "冷却",
+        "is_leveled": true,
+        "min": 0.1,
+        "max": 300.0,
+        "default": [
+          8.0,
+          7.0,
+          6.0,
+          5.0
+        ]
+      },
+      {
+        "key": "cast_range",
+        "type": "float",
+        "category": "范围",
+        "min": 0.0,
+        "max": 40.0,
+        "default": 8.0
+      },
+      {
+        "key": "min_range",
+        "type": "float",
+        "category": "范围",
+        "min": 0.0,
+        "max": 20.0,
+        "default": 0.0
+      },
+      {
+        "key": "aoe_radius",
+        "type": "float",
+        "category": "范围",
+        "min": 0.0,
+        "max": 20.0,
+        "default": 3.5
+      },
+      {
+        "key": "cone_angle_deg",
+        "type": "float",
+        "category": "范围",
+        "min": 0.0,
+        "max": 360.0,
+        "default": 90.0
+      },
+      {
+        "key": "max_targets",
+        "type": "int",
+        "category": "范围",
+        "min": 0,
+        "max": 40,
+        "default": 0
+      },
+      {
+        "key": "hits_allies",
+        "type": "bool",
+        "category": "释放方式",
+        "default": false
+      },
+      {
+        "key": "apply_buff",
+        "type": "string",
+        "category": "附加效果",
+        "ref_type": "buff",
+        "default": ""
+      },
+      {
+        "key": "buff_duration",
+        "type": "float",
+        "category": "附加效果",
+        "min": 0.0,
+        "max": 120.0,
+        "default": 4.0
+      },
+      {
+        "key": "cast_time",
+        "type": "float",
+        "category": "高级机制",
+        "min": 0.0,
+        "max": 20.0,
+        "default": 0.0
+      },
+      {
+        "key": "zone_duration",
+        "type": "float",
+        "category": "持续区域",
+        "min": 0.1,
+        "max": 60.0,
+        "default": 2.5
+      },
+      {
+        "key": "zone_interval",
+        "type": "float",
+        "category": "持续区域",
+        "min": 0.1,
+        "max": 10.0,
+        "default": 0.5
+      },
+      {
+        "key": "summon_proto",
+        "type": "string",
+        "category": "高级机制",
+        "ref_type": "unit",
+        "default": ""
+      },
+      {
+        "key": "summon_count",
+        "type": "int",
+        "category": "高级机制",
+        "min": 1,
+        "max": 8,
+        "default": 1
+      },
+      {
+        "key": "summon_duration",
+        "type": "float",
+        "category": "高级机制",
+        "min": 1.0,
+        "max": 180.0,
+        "default": 20.0
+      },
+      {
+        "key": "chain_bounces",
+        "type": "int",
+        "category": "高级机制",
+        "min": 0,
+        "max": 10,
+        "default": 0
+      },
+      {
+        "key": "knockback_dist",
+        "type": "float",
+        "category": "高级机制",
+        "min": -12.0,
+        "max": 12.0,
+        "default": 0.0
+      },
+      {
+        "key": "shield_amount",
+        "type": "float",
+        "category": "高级机制",
+        "min": 0.0,
+        "max": 50000.0,
+        "default": 0.0
+      },
+      {
+        "key": "is_passive",
+        "type": "bool",
+        "category": "高级机制",
+        "default": false
+      },
+      {
+        "key": "is_aura",
+        "type": "bool",
+        "category": "高级机制",
+        "default": false
+      },
+      {
+        "key": "aura_enemies",
+        "type": "bool",
+        "category": "高级机制",
+        "default": false
+      },
+      {
+        "key": "triggers_gcd",
+        "type": "bool",
+        "category": "冷却",
+        "default": true,
+        "description": "是否触发并受限于公共冷却 (GCD 1.5s / 盗贼 1.0s)；打断、嘲讽与部分爆发可关闭"
+      },
+      {
+        "key": "interruptible",
+        "type": "bool",
+        "category": "高级机制",
+        "default": true,
+        "description": "读条期间是否可被主动打断技能反制并受击推迟"
+      },
+      {
+        "key": "lockout_sec",
+        "type": "float",
+        "category": "高级机制",
+        "min": 0.0,
+        "max": 15.0,
+        "default": 4.0,
+        "description": "当 spell_effect 为 interrupt 时，成功打断后锁定目标对应法术学派的秒数"
+      },
+      {
+        "key": "sfx_cast",
+        "type": "string",
+        "category": "音效",
+        "ref_type": "sound",
+        "default": "sound.base.spell"
+      },
+      {
+        "key": "dispel_mask",
+        "type": "string",
+        "category": "驱散",
+        "default": "all"
+      },
+      {
+        "key": "lifesteal_ratio",
+        "type": "float",
+        "category": "吸血与回复",
+        "min": 0.0,
+        "max": 2.0,
+        "default": 0.0,
+        "description": "造成技能伤害后转化为自身生命的吸血比例（0.25 = 25%）"
+      },
+      {
+        "key": "threat_bonus",
+        "type": "float",
+        "category": "仇恨",
+        "min": 0.0,
+        "max": 100000.0,
+        "default": 0.0,
+        "description": "技能命中每个敌方单位时额外产生的固定仇恨（叠加伤害仇恨之前，受仇恨倍率放大）"
+      }
+    ],
+    "buff": [
+      {
+        "key": "name_key",
+        "type": "string",
+        "category": "基础信息",
+        "ref_type": "string_key",
+        "default": "str.buff.default"
+      },
+      {
+        "key": "tip_key",
+        "type": "string",
+        "category": "基础信息",
+        "ref_type": "string_key",
+        "default": ""
+      },
+      {
+        "key": "art_icon",
+        "type": "string",
+        "category": "表现",
+        "default": ""
+      },
+      {
+        "key": "duration",
+        "type": "float",
+        "category": "时长",
+        "min": 0.0,
+        "max": 300.0,
+        "default": 4.0,
+        "description": "持续秒数；0 = 永久持续（不自动消失，可被驱散/右键取消/死亡或互斥形态移除）"
+      },
+      {
+        "key": "move_speed_pct",
+        "type": "float",
+        "category": "属性修正",
+        "min": -0.95,
+        "max": 3.0,
+        "default": 0.0
+      },
+      {
+        "key": "armor_flat",
+        "type": "float",
+        "category": "属性修正",
+        "min": -50.0,
+        "max": 100.0,
+        "default": 0.0
+      },
+      {
+        "key": "damage_pct",
+        "type": "float",
+        "category": "属性修正",
+        "min": -0.9,
+        "max": 5.0,
+        "default": 0.0
+      },
+      {
+        "key": "attack_speed_pct",
+        "type": "float",
+        "category": "属性修正",
+        "min": -0.8,
+        "max": 3.0,
+        "default": 0.0
+      },
+      {
+        "key": "dot_per_sec",
+        "type": "float",
+        "category": "持续伤害",
+        "min": 0.0,
+        "max": 5000.0,
+        "default": 0.0
+      },
+      {
+        "key": "dot_school",
+        "type": "string",
+        "category": "持续伤害",
+        "default": "fire"
+      },
+      {
+        "key": "is_polymorph",
+        "type": "bool",
+        "category": "控制状态",
+        "default": false
+      },
+      {
+        "key": "is_rooted",
+        "type": "bool",
+        "category": "控制状态",
+        "default": false
+      },
+      {
+        "key": "break_on_damage",
+        "type": "bool",
+        "category": "控制状态",
+        "default": false
+      },
+      {
+        "key": "is_stunned",
+        "type": "bool",
+        "category": "控制状态",
+        "default": false
+      },
+      {
+        "key": "is_silenced",
+        "type": "bool",
+        "category": "控制状态",
+        "default": false
+      },
+      {
+        "key": "is_disarmed",
+        "type": "bool",
+        "category": "控制状态",
+        "default": false
+      },
+      {
+        "key": "is_taunted",
+        "type": "bool",
+        "category": "控制状态",
+        "default": false
+      },
+      {
+        "key": "is_invulnerable",
+        "type": "bool",
+        "category": "控制状态",
+        "default": false
+      },
+      {
+        "key": "is_stealth",
+        "type": "bool",
+        "category": "控制状态",
+        "default": false
+      },
+      {
+        "key": "is_harmful",
+        "type": "bool",
+        "category": "驱散与叠加",
+        "default": true
+      },
+      {
+        "key": "dispel_type",
+        "type": "string",
+        "category": "驱散与叠加",
+        "default": "magic",
+        "description": "驱散类型: none(不可驱散)/magic/curse/disease/poison"
+      },
+      {
+        "key": "max_stacks",
+        "type": "int",
+        "category": "驱散与叠加",
+        "min": 1,
+        "max": 20,
+        "default": 1
+      },
+      {
+        "key": "stack_rule",
+        "type": "string",
+        "category": "驱散与叠加",
+        "default": "stack",
+        "description": "refresh=只刷新持续时间/stack=叠加层数(上限 max_stacks)/independent=独立实例"
+      },
+      {
+        "key": "shield_absorb",
+        "type": "float",
+        "category": "护盾吸收",
+        "min": 0.0,
+        "max": 50000.0,
+        "default": 0.0
+      },
+      {
+        "key": "form_group",
+        "type": "string",
+        "category": "形态",
+        "default": ""
+      },
+      {
+        "key": "threat_pct",
+        "type": "float",
+        "category": "仇恨",
+        "min": -1.0,
+        "max": 5.0,
+        "default": 0.0
+      },
+      {
+        "key": "spell_haste_pct",
+        "type": "float",
+        "category": "急速",
+        "min": -0.5,
+        "max": 2.0,
+        "default": 0.0
+      },
+      {
+        "key": "melee_haste_pct",
+        "type": "float",
+        "category": "急速",
+        "min": -0.5,
+        "max": 2.0,
+        "default": 0.0
+      },
+      {
+        "key": "ranged_haste_pct",
+        "type": "float",
+        "category": "急速",
+        "min": -0.5,
+        "max": 2.0,
+        "default": 0.0
+      },
+      {
+        "key": "haste_pct",
+        "type": "float",
+        "category": "急速",
+        "min": -0.5,
+        "max": 2.0,
+        "default": 0.0
+      }
+    ],
+    "item": [
+      {
+        "key": "name_key",
+        "type": "string",
+        "category": "基础信息",
+        "ref_type": "string_key",
+        "default": "str.item.default"
+      },
+      {
+        "key": "item_kind",
+        "type": "string",
+        "category": "类型",
+        "default": "equipment"
+      },
+      {
+        "key": "rarity",
+        "type": "string",
+        "category": "物品品级",
+        "default": "common"
+      },
+      {
+        "key": "item_level",
+        "type": "int",
+        "category": "物品品级",
+        "min": 1,
+        "max": 100,
+        "default": 10
+      },
+      {
+        "key": "req_hero_level",
+        "type": "int",
+        "category": "物品品级",
+        "min": 0,
+        "max": 100,
+        "default": 0,
+        "description": "穿戴所需英雄等级：0 = 按装等阶位自动限制（T0=1级，T1=40级，T2及以上=60级）"
+      },
+      {
+        "key": "equip_slot",
+        "type": "string",
+        "category": "装备部位",
+        "default": "none",
+        "description": "部位: none/main_hand/off_hand/head/neck(amulet)/shoulder/chest/legs/feet/hands/accessory/ring(ring1)/ring2"
+      },
+      {
+        "key": "armor_class",
+        "type": "string",
+        "category": "护甲材质",
+        "default": "none"
+      },
+      {
+        "key": "weapon_handedness",
+        "type": "string",
+        "category": "武器参数",
+        "default": "none"
+      },
+      {
+        "key": "weapon_min_dmg",
+        "type": "float",
+        "category": "武器参数",
+        "min": 0.0,
+        "max": 99999.0,
+        "default": 0.0
+      },
+      {
+        "key": "weapon_max_dmg",
+        "type": "float",
+        "category": "武器参数",
+        "min": 0.0,
+        "max": 99999.0,
+        "default": 0.0
+      },
+      {
+        "key": "weapon_attack_speed",
+        "type": "float",
+        "category": "武器参数",
+        "min": 0.0,
+        "max": 10.0,
+        "default": 0.0
+      },
+      {
+        "key": "weapon_range_bonus",
+        "type": "float",
+        "category": "武器参数",
+        "min": 0.0,
+        "max": 20.0,
+        "default": 0.0
+      },
+      {
+        "key": "armor_type_grant",
+        "type": "string",
+        "category": "护甲参数",
+        "default": ""
+      },
+      {
+        "key": "block_chance",
+        "type": "float",
+        "category": "护甲参数",
+        "min": 0.0,
+        "max": 0.85,
+        "default": 0.0
+      },
+      {
+        "key": "block_value",
+        "type": "float",
+        "category": "护甲参数",
+        "min": 0.0,
+        "max": 5000.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_magic_resist",
+        "type": "float",
+        "category": "护甲参数",
+        "min": 0.0,
+        "max": 0.8,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_resilience",
+        "type": "float",
+        "category": "护甲参数",
+        "min": 0.0,
+        "max": 0.8,
+        "default": 0.0,
+        "description": "装备提供的 PvP 韧性减伤比例（0.05 = PvP 承伤降低 5%）"
+      },
+      {
+        "key": "set_id",
+        "type": "string",
+        "category": "套装归属",
+        "ref_type": "set",
+        "default": ""
+      },
+      {
+        "key": "class_restriction",
+        "type": "string",
+        "category": "套装归属",
+        "default": "",
+        "description": "职业限制：留空表示所有职业可用；填写 mage/priest/warrior/rogue/warlock/paladin/druid/shaman/hunter 后仅该职业可穿戴与购买"
+      },
+      {
+        "key": "bind_type",
+        "type": "string",
+        "category": "绑定机制",
+        "default": "",
+        "description": "绑定类型：留空 = 不绑定；bop = 拾取绑定（获得即绑定）；boe = 装备绑定（穿戴后绑定）"
+      },
+      {
+        "key": "gold_cost",
+        "type": "int",
+        "category": "经济",
+        "min": 0,
+        "max": 100000,
+        "default": 150
+      },
+      {
+        "key": "lumber_cost",
+        "type": "int",
+        "category": "经济",
+        "min": 0,
+        "max": 100000,
+        "default": 0
+      },
+      {
+        "key": "max_charges",
+        "type": "int",
+        "category": "消耗",
+        "min": 0,
+        "max": 99,
+        "default": 0
+      },
+      {
+        "key": "max_stack",
+        "type": "int",
+        "category": "消耗",
+        "min": 1,
+        "max": 999,
+        "default": 1
+      },
+      {
+        "key": "bonus_hp",
+        "type": "float",
+        "category": "装备属性",
+        "min": 0.0,
+        "max": 50000.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_mana",
+        "type": "float",
+        "category": "装备属性",
+        "min": 0.0,
+        "max": 50000.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_str",
+        "type": "float",
+        "category": "装备属性",
+        "min": 0.0,
+        "max": 5000.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_agi",
+        "type": "float",
+        "category": "装备属性",
+        "min": 0.0,
+        "max": 5000.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_int",
+        "type": "float",
+        "category": "装备属性",
+        "min": 0.0,
+        "max": 5000.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_sta",
+        "type": "float",
+        "category": "装备属性",
+        "min": 0.0,
+        "max": 5000.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_spi",
+        "type": "float",
+        "category": "装备属性",
+        "min": 0.0,
+        "max": 5000.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_damage",
+        "type": "float",
+        "category": "装备属性",
+        "min": 0.0,
+        "max": 50000.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_attack_power",
+        "type": "float",
+        "category": "装备属性",
+        "min": 0.0,
+        "max": 50000.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_spell_damage",
+        "type": "float",
+        "category": "装备属性",
+        "min": 0.0,
+        "max": 50000.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_armor",
+        "type": "float",
+        "category": "装备属性",
+        "min": 0.0,
+        "max": 500.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_speed_pct",
+        "type": "float",
+        "category": "装备属性",
+        "min": -0.5,
+        "max": 2.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_aspd_pct",
+        "type": "float",
+        "category": "装备属性",
+        "min": -0.5,
+        "max": 3.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_crit",
+        "type": "float",
+        "category": "装备属性",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_dodge",
+        "type": "float",
+        "category": "装备属性",
+        "min": 0.0,
+        "max": 0.6,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_hit",
+        "type": "float",
+        "category": "装备属性",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_spell_hit",
+        "type": "float",
+        "category": "装备属性",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_crit_damage",
+        "type": "float",
+        "category": "装备属性",
+        "min": 0.0,
+        "max": 2.0,
+        "default": 0.0
+      },
+      {
+        "key": "heal_on_use",
+        "type": "float",
+        "category": "主动使用",
+        "min": 0.0,
+        "max": 50000.0,
+        "default": 0.0
+      },
+      {
+        "key": "mana_on_use",
+        "type": "float",
+        "category": "主动使用",
+        "min": 0.0,
+        "max": 50000.0,
+        "default": 0.0
+      },
+      {
+        "key": "heal_pct_on_use",
+        "type": "float",
+        "category": "主动使用",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.0
+      },
+      {
+        "key": "mana_pct_on_use",
+        "type": "float",
+        "category": "主动使用",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.0
+      },
+      {
+        "key": "use_cooldown_sec",
+        "type": "float",
+        "category": "主动使用",
+        "min": 0.0,
+        "max": 600.0,
+        "default": 0.0
+      },
+      {
+        "key": "use_buff",
+        "type": "string",
+        "category": "主动使用",
+        "ref_type": "buff",
+        "default": ""
+      },
+      {
+        "key": "recipe_inputs",
+        "type": "string",
+        "category": "合成配方",
+        "default": ""
+      },
+      {
+        "key": "max_durability",
+        "type": "int",
+        "category": "耐久",
+        "min": 0,
+        "max": 1000,
+        "default": 0,
+        "description": "装备耐久上限；0 = 使用默认值 100（仅装备类物品生效）"
+      },
+      {
+        "key": "weapon_model",
+        "type": "string",
+        "category": "表现",
+        "ref_type": "model",
+        "default": "",
+        "description": "可选 3D 武器模型键（对应 assets/models/weapons/*.glb，如 ashbringer / frostmourne_weapon / thunderfury）"
+      },
+      {
+        "key": "teaches_mount",
+        "type": "string",
+        "category": "解锁与镶嵌",
+        "ref_type": "mount",
+        "default": "",
+        "description": "使用后永久解锁的坐骑 id（消耗品）"
+      },
+      {
+        "key": "teaches_glyph",
+        "type": "string",
+        "category": "解锁与镶嵌",
+        "ref_type": "glyph",
+        "default": "",
+        "description": "使用后永久学会的雕文 id（消耗品）"
+      },
+      {
+        "key": "socket_rune",
+        "type": "string",
+        "category": "解锁与镶嵌",
+        "ref_type": "rune",
+        "default": "",
+        "description": "该物品可镶嵌的符文 id（消耗品/材料）"
+      },
+      {
+        "key": "rune_sockets",
+        "type": "int",
+        "category": "解锁与镶嵌",
+        "min": 0,
+        "max": 3,
+        "default": 1,
+        "description": "装备可镶嵌的符文孔数（0~3；物品等级低于30的装备不生效、无孔）"
+      },
+      {
+        "key": "add_rune_socket",
+        "type": "int",
+        "category": "解锁与镶嵌",
+        "min": 0,
+        "max": 3,
+        "default": 0,
+        "description": "打孔道具使用后为已穿戴的传奇及以上装备增加的宝石孔数（0~3，消耗品）"
+      },
+      {
+        "key": "req_faction",
+        "type": "string",
+        "category": "声望要求",
+        "ref_type": "faction",
+        "default": "",
+        "description": "购买/装备所需的声望阵营 id（空 = 无要求）"
+      },
+      {
+        "key": "req_standing_min",
+        "type": "string",
+        "category": "声望要求",
+        "default": "",
+        "description": "最低声望阶层：hated/hostile/unfriendly/neutral/friendly/honored/revered/exalted（空 = 无要求）"
+      },
+      {
+        "key": "shop_req_faction",
+        "type": "string",
+        "category": "声望要求",
+        "ref_type": "faction",
+        "default": "",
+        "description": "仅在商店购买所需的声望阵营 id（空 = 无要求；不影响装备）"
+      },
+      {
+        "key": "shop_req_standing_min",
+        "type": "string",
+        "category": "声望要求",
+        "default": "",
+        "description": "商店购买所需最低声望阶层：hated/hostile/unfriendly/neutral/friendly/honored/revered/exalted（空 = 无要求）"
+      },
+      {
+        "key": "weapon_type",
+        "type": "string",
+        "category": "武器属性",
+        "default": "",
+        "description": "武器类型：sword_1h/sword_2h/axe_1h/axe_2h/mace_1h/mace_2h/dagger/staff/polearm/fist/bow/crossbow/gun/wand（空 = 自动推断）"
+      },
+      {
+        "key": "bonus_spell_haste",
+        "type": "float",
+        "category": "急速与武器技能",
+        "min": -0.5,
+        "max": 2.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_melee_haste",
+        "type": "float",
+        "category": "急速与武器技能",
+        "min": -0.5,
+        "max": 2.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_ranged_haste",
+        "type": "float",
+        "category": "急速与武器技能",
+        "min": -0.5,
+        "max": 2.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_haste",
+        "type": "float",
+        "category": "急速与武器技能",
+        "min": -0.5,
+        "max": 2.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_weapon_skill_type",
+        "type": "string",
+        "category": "急速与武器技能",
+        "default": "",
+        "description": "武器技能加值适用类型（空 = 全武器通用）"
+      },
+      {
+        "key": "bonus_weapon_skill",
+        "type": "int",
+        "category": "急速与武器技能",
+        "min": -50,
+        "max": 50,
+        "default": 0
+      },
+      {
+        "key": "grant_ability_id",
+        "type": "string",
+        "category": "急速与武器技能",
+        "ref_type": "ability",
+        "default": "",
+        "description": "装备后自动解锁的武器主动技能 id"
+      }
+    ],
+    "set": [
+      {
+        "key": "name_key",
+        "type": "string",
+        "category": "套装信息",
+        "ref_type": "string_key",
+        "default": "str.set.default"
+      },
+      {
+        "key": "pieces_2_hp",
+        "type": "float",
+        "category": "2件套效果",
+        "min": 0.0,
+        "max": 50000.0,
+        "default": 0.0
+      },
+      {
+        "key": "pieces_2_armor",
+        "type": "float",
+        "category": "2件套效果",
+        "min": 0.0,
+        "max": 500.0,
+        "default": 0.0
+      },
+      {
+        "key": "pieces_2_crit",
+        "type": "float",
+        "category": "2件套效果",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.0
+      },
+      {
+        "key": "pieces_2_aspd_pct",
+        "type": "float",
+        "category": "2件套效果",
+        "min": 0.0,
+        "max": 3.0,
+        "default": 0.0
+      },
+      {
+        "key": "pieces_4_dmg_pct",
+        "type": "float",
+        "category": "4件套效果",
+        "min": 0.0,
+        "max": 5.0,
+        "default": 0.0
+      },
+      {
+        "key": "pieces_4_speed_pct",
+        "type": "float",
+        "category": "4件套效果",
+        "min": 0.0,
+        "max": 2.0,
+        "default": 0.0
+      },
+      {
+        "key": "pieces_4_magic_res",
+        "type": "float",
+        "category": "4件套效果",
+        "min": 0.0,
+        "max": 0.8,
+        "default": 0.0
+      },
+      {
+        "key": "pieces_4_hp_regen",
+        "type": "float",
+        "category": "4件套效果",
+        "min": 0.0,
+        "max": 500.0,
+        "default": 0.0
+      },
+      {
+        "key": "pieces_6_hp",
+        "type": "float",
+        "category": "6件套效果",
+        "min": 0.0,
+        "max": 50000.0,
+        "default": 0.0
+      },
+      {
+        "key": "pieces_6_armor",
+        "type": "float",
+        "category": "6件套效果",
+        "min": 0.0,
+        "max": 500.0,
+        "default": 0.0
+      },
+      {
+        "key": "pieces_6_crit",
+        "type": "float",
+        "category": "6件套效果",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.0
+      },
+      {
+        "key": "pieces_6_aspd_pct",
+        "type": "float",
+        "category": "6件套效果",
+        "min": 0.0,
+        "max": 3.0,
+        "default": 0.0
+      },
+      {
+        "key": "pieces_6_dmg_pct",
+        "type": "float",
+        "category": "6件套效果",
+        "min": 0.0,
+        "max": 5.0,
+        "default": 0.0
+      },
+      {
+        "key": "pieces_6_speed_pct",
+        "type": "float",
+        "category": "6件套效果",
+        "min": 0.0,
+        "max": 2.0,
+        "default": 0.0
+      },
+      {
+        "key": "pieces_6_magic_res",
+        "type": "float",
+        "category": "6件套效果",
+        "min": 0.0,
+        "max": 0.8,
+        "default": 0.0
+      },
+      {
+        "key": "pieces_6_hp_regen",
+        "type": "float",
+        "category": "6件套效果",
+        "min": 0.0,
+        "max": 500.0,
+        "default": 0.0
+      },
+      {
+        "key": "pieces_6_str",
+        "type": "float",
+        "category": "6件套效果",
+        "min": 0.0,
+        "max": 5000.0,
+        "default": 0.0
+      },
+      {
+        "key": "pieces_6_agi",
+        "type": "float",
+        "category": "6件套效果",
+        "min": 0.0,
+        "max": 5000.0,
+        "default": 0.0
+      },
+      {
+        "key": "pieces_6_int",
+        "type": "float",
+        "category": "6件套效果",
+        "min": 0.0,
+        "max": 5000.0,
+        "default": 0.0
+      },
+      {
+        "key": "pieces_6_sta",
+        "type": "float",
+        "category": "6件套效果",
+        "min": 0.0,
+        "max": 5000.0,
+        "default": 0.0
+      },
+      {
+        "key": "pieces_6_spi",
+        "type": "float",
+        "category": "6件套效果",
+        "min": 0.0,
+        "max": 5000.0,
+        "default": 0.0
+      },
+      {
+        "key": "pieces_2_hit",
+        "type": "float",
+        "category": "2件套效果",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.0
+      },
+      {
+        "key": "pieces_2_spell_hit",
+        "type": "float",
+        "category": "2件套效果",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.0
+      },
+      {
+        "key": "pieces_4_hit",
+        "type": "float",
+        "category": "4件套效果",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.0
+      },
+      {
+        "key": "pieces_4_spell_hit",
+        "type": "float",
+        "category": "4件套效果",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.0
+      },
+      {
+        "key": "pieces_6_hit",
+        "type": "float",
+        "category": "6件套效果",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.0
+      },
+      {
+        "key": "pieces_6_spell_hit",
+        "type": "float",
+        "category": "6件套效果",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.0
+      },
+      {
+        "key": "pieces_2_attack_power",
+        "type": "float",
+        "category": "2件套效果",
+        "min": 0.0,
+        "max": 2000.0,
+        "default": 0.0
+      },
+      {
+        "key": "pieces_4_attack_power",
+        "type": "float",
+        "category": "4件套效果",
+        "min": 0.0,
+        "max": 2000.0,
+        "default": 0.0
+      },
+      {
+        "key": "pieces_6_attack_power",
+        "type": "float",
+        "category": "6件套效果",
+        "min": 0.0,
+        "max": 3000.0,
+        "default": 0.0
+      },
+      {
+        "key": "pieces_2_spell_damage",
+        "type": "float",
+        "category": "2件套效果",
+        "min": 0.0,
+        "max": 2000.0,
+        "default": 0.0
+      },
+      {
+        "key": "pieces_4_spell_damage",
+        "type": "float",
+        "category": "4件套效果",
+        "min": 0.0,
+        "max": 2000.0,
+        "default": 0.0
+      },
+      {
+        "key": "pieces_6_spell_damage",
+        "type": "float",
+        "category": "6件套效果",
+        "min": 0.0,
+        "max": 3000.0,
+        "default": 0.0
+      },
+      {
+        "key": "pieces_4_crit_damage",
+        "type": "float",
+        "category": "4件套效果",
+        "min": 0.0,
+        "max": 2.0,
+        "default": 0.0
+      },
+      {
+        "key": "pieces_6_crit_damage",
+        "type": "float",
+        "category": "6件套效果",
+        "min": 0.0,
+        "max": 2.0,
+        "default": 0.0
+      },
+      {
+        "key": "pieces_2_haste",
+        "type": "float",
+        "category": "2件套效果",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.0
+      },
+      {
+        "key": "pieces_4_haste",
+        "type": "float",
+        "category": "4件套效果",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.0
+      },
+      {
+        "key": "pieces_6_haste",
+        "type": "float",
+        "category": "6件套效果",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.0
+      },
+      {
+        "key": "pieces_2_spell_haste",
+        "type": "float",
+        "category": "2件套效果",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.0
+      },
+      {
+        "key": "pieces_4_spell_haste",
+        "type": "float",
+        "category": "4件套效果",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.0
+      },
+      {
+        "key": "pieces_6_spell_haste",
+        "type": "float",
+        "category": "6件套效果",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.0
+      },
+      {
+        "key": "pieces_2_resilience",
+        "type": "float",
+        "category": "2件套效果",
+        "min": 0.0,
+        "max": 0.8,
+        "default": 0.0,
+        "description": "2件套提供的 PvP 韧性减伤比例"
+      },
+      {
+        "key": "pieces_4_resilience",
+        "type": "float",
+        "category": "4件套效果",
+        "min": 0.0,
+        "max": 0.8,
+        "default": 0.0,
+        "description": "4件套提供的 PvP 韧性减伤比例"
+      },
+      {
+        "key": "pieces_6_resilience",
+        "type": "float",
+        "category": "6件套效果",
+        "min": 0.0,
+        "max": 0.8,
+        "default": 0.0,
+        "description": "6件套提供的 PvP 韧性减伤比例"
+      }
+    ],
+    "enchant": [
+      {
+        "key": "name_key",
+        "type": "string",
+        "category": "附魔信息",
+        "ref_type": "string_key",
+        "default": "str.enchant.default"
+      },
+      {
+        "key": "material_cost",
+        "type": "string",
+        "category": "附魔费用",
+        "default": "",
+        "description": "附魔商人收取的材料，格式 item_id:数量,item_id:数量"
+      },
+      {
+        "key": "gold_cost",
+        "type": "int",
+        "category": "附魔费用",
+        "min": 0,
+        "max": 1000000,
+        "default": 0,
+        "description": "附魔商人收取的金币手续费"
+      },
+      {
+        "key": "target_category",
+        "type": "string",
+        "category": "适用部位",
+        "default": "weapon"
+      },
+      {
+        "key": "glow_hex",
+        "type": "string",
+        "category": "视觉流光",
+        "default": "#ff6b2b"
+      },
+      {
+        "key": "bonus_damage",
+        "type": "float",
+        "category": "属性加成",
+        "min": 0.0,
+        "max": 5000.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_attack_power",
+        "type": "float",
+        "category": "属性加成",
+        "min": 0.0,
+        "max": 5000.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_spell_damage",
+        "type": "float",
+        "category": "属性加成",
+        "min": 0.0,
+        "max": 5000.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_aspd_pct",
+        "type": "float",
+        "category": "属性加成",
+        "min": 0.0,
+        "max": 3.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_armor",
+        "type": "float",
+        "category": "属性加成",
+        "min": 0.0,
+        "max": 500.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_hp",
+        "type": "float",
+        "category": "属性加成",
+        "min": 0.0,
+        "max": 50000.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_magic_resist",
+        "type": "float",
+        "category": "属性加成",
+        "min": 0.0,
+        "max": 0.8,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_str",
+        "type": "float",
+        "category": "属性加成",
+        "min": 0.0,
+        "max": 1000.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_agi",
+        "type": "float",
+        "category": "属性加成",
+        "min": 0.0,
+        "max": 1000.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_sta",
+        "type": "float",
+        "category": "属性加成",
+        "min": 0.0,
+        "max": 1000.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_spi",
+        "type": "float",
+        "category": "属性加成",
+        "min": 0.0,
+        "max": 1000.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_speed_pct",
+        "type": "float",
+        "category": "属性加成",
+        "min": 0.0,
+        "max": 2.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_crit",
+        "type": "float",
+        "category": "属性加成",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_dodge",
+        "type": "float",
+        "category": "属性加成",
+        "min": 0.0,
+        "max": 0.6,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_hit",
+        "type": "float",
+        "category": "装备属性",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_spell_hit",
+        "type": "float",
+        "category": "装备属性",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.0
+      },
+      {
+        "key": "on_hit_buff",
+        "type": "string",
+        "category": "命中特效",
+        "ref_type": "buff",
+        "default": ""
+      },
+      {
+        "key": "on_hit_lifesteal",
+        "type": "float",
+        "category": "命中特效",
+        "min": 0.0,
+        "max": 5000.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_crit_damage",
+        "type": "float",
+        "category": "属性加成",
+        "min": 0.0,
+        "max": 2.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_spell_haste",
+        "type": "float",
+        "category": "急速与武器技能",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_melee_haste",
+        "type": "float",
+        "category": "急速与武器技能",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_ranged_haste",
+        "type": "float",
+        "category": "急速与武器技能",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_haste",
+        "type": "float",
+        "category": "急速与武器技能",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_weapon_skill",
+        "type": "int",
+        "category": "急速与武器技能",
+        "min": 0,
+        "max": 30,
+        "default": 0
+      },
+      {
+        "key": "proc_chance",
+        "type": "float",
+        "category": "Proc触发",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.0
+      },
+      {
+        "key": "proc_cooldown_sec",
+        "type": "float",
+        "category": "Proc触发",
+        "min": 0.0,
+        "max": 600.0,
+        "default": 0.0
+      },
+      {
+        "key": "proc_self_buff",
+        "type": "string",
+        "category": "Proc触发",
+        "ref_type": "buff",
+        "default": ""
+      },
+      {
+        "key": "proc_glow_sec",
+        "type": "float",
+        "category": "Proc触发",
+        "min": 0.0,
+        "max": 120.0,
+        "default": 0.0
+      }
+    ],
+    "talent": [
+      {
+        "key": "name_key",
+        "type": "string",
+        "category": "基础信息",
+        "ref_type": "string_key",
+        "default": "str.talent.default"
+      },
+      {
+        "key": "branch",
+        "type": "string",
+        "category": "天赋分支",
+        "default": "战斗"
+      },
+      {
+        "key": "class_restriction",
+        "type": "string",
+        "category": "职业限定",
+        "default": ""
+      },
+      {
+        "key": "tier",
+        "type": "int",
+        "category": "天赋分支",
+        "min": 1,
+        "max": 7,
+        "default": 1
+      },
+      {
+        "key": "max_rank",
+        "type": "int",
+        "category": "天赋分支",
+        "min": 1,
+        "max": 5,
+        "default": 3
+      },
+      {
+        "key": "req_hero_level",
+        "type": "int",
+        "category": "解锁条件",
+        "min": 1,
+        "max": 50,
+        "default": 1
+      },
+      {
+        "key": "prereq_talent",
+        "type": "string",
+        "category": "解锁条件",
+        "ref_type": "talent",
+        "default": ""
+      },
+      {
+        "key": "str_per_rank",
+        "type": "float",
+        "category": "每级加成",
+        "min": 0.0,
+        "max": 500.0,
+        "default": 0.0
+      },
+      {
+        "key": "agi_per_rank",
+        "type": "float",
+        "category": "每级加成",
+        "min": 0.0,
+        "max": 500.0,
+        "default": 0.0
+      },
+      {
+        "key": "int_per_rank",
+        "type": "float",
+        "category": "每级加成",
+        "min": 0.0,
+        "max": 500.0,
+        "default": 0.0
+      },
+      {
+        "key": "sta_per_rank",
+        "type": "float",
+        "category": "每级加成",
+        "min": 0.0,
+        "max": 500.0,
+        "default": 0.0
+      },
+      {
+        "key": "spi_per_rank",
+        "type": "float",
+        "category": "每级加成",
+        "min": 0.0,
+        "max": 500.0,
+        "default": 0.0
+      },
+      {
+        "key": "hp_per_rank",
+        "type": "float",
+        "category": "每级加成",
+        "min": 0.0,
+        "max": 5000.0,
+        "default": 0.0
+      },
+      {
+        "key": "dmg_pct_per_rank",
+        "type": "float",
+        "category": "每级加成",
+        "min": 0.0,
+        "max": 2.0,
+        "default": 0.0
+      },
+      {
+        "key": "armor_per_rank",
+        "type": "float",
+        "category": "每级加成",
+        "min": 0.0,
+        "max": 100.0,
+        "default": 0.0
+      },
+      {
+        "key": "crit_per_rank",
+        "type": "float",
+        "category": "每级加成",
+        "min": 0.0,
+        "max": 0.05,
+        "default": 0.0
+      },
+      {
+        "key": "dodge_per_rank",
+        "type": "float",
+        "category": "每级加成",
+        "min": 0.0,
+        "max": 0.5,
+        "default": 0.0
+      },
+      {
+        "key": "spell_pwr_per_rank",
+        "type": "float",
+        "category": "每级加成",
+        "min": 0.0,
+        "max": 2.0,
+        "default": 0.0
+      },
+      {
+        "key": "attack_power_per_rank",
+        "type": "float",
+        "category": "每级加成",
+        "min": 0.0,
+        "max": 1000.0,
+        "default": 0.0
+      },
+      {
+        "key": "spell_damage_per_rank",
+        "type": "float",
+        "category": "每级加成",
+        "min": 0.0,
+        "max": 1000.0,
+        "default": 0.0
+      },
+      {
+        "key": "hit_per_rank",
+        "type": "float",
+        "category": "每级加成",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.0
+      },
+      {
+        "key": "spell_hit_per_rank",
+        "type": "float",
+        "category": "每级加成",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.0
+      },
+      {
+        "key": "req_branch_points",
+        "type": "int",
+        "category": "解锁条件",
+        "min": 0,
+        "max": 40,
+        "default": 0
+      },
+      {
+        "key": "enhance_ability_id",
+        "type": "string",
+        "category": "技能强化",
+        "default": ""
+      },
+      {
+        "key": "ability_dmg_pct_per_rank",
+        "type": "float",
+        "category": "技能强化",
+        "min": 0.0,
+        "max": 2.0,
+        "default": 0.0
+      },
+      {
+        "key": "ability_cd_pct_per_rank",
+        "type": "float",
+        "category": "技能强化",
+        "min": 0.0,
+        "max": 0.5,
+        "default": 0.0
+      },
+      {
+        "key": "ability_mana_pct_per_rank",
+        "type": "float",
+        "category": "技能强化",
+        "min": 0.0,
+        "max": 0.5,
+        "default": 0.0
+      },
+      {
+        "key": "ability_crit_per_rank",
+        "type": "float",
+        "category": "技能强化",
+        "min": 0.0,
+        "max": 0.25,
+        "default": 0.0
+      },
+      {
+        "key": "ability_radius_pct_per_rank",
+        "type": "float",
+        "category": "技能强化",
+        "min": 0.0,
+        "max": 0.5,
+        "default": 0.0
+      },
+      {
+        "key": "ability_range_pct_per_rank",
+        "type": "float",
+        "category": "技能强化",
+        "min": 0.0,
+        "max": 0.5,
+        "default": 0.0
+      },
+      {
+        "key": "ability_cast_time_pct_per_rank",
+        "type": "float",
+        "category": "技能强化",
+        "min": 0.0,
+        "max": 0.5,
+        "default": 0.0
+      },
+      {
+        "key": "unlock_ability_id",
+        "type": "string",
+        "category": "新技能解锁",
+        "ref_type": "ability",
+        "default": ""
+      },
+      {
+        "key": "spell_haste_per_rank",
+        "type": "float",
+        "category": "急速与武器技能",
+        "min": 0.0,
+        "max": 0.5,
+        "default": 0.0
+      },
+      {
+        "key": "melee_haste_per_rank",
+        "type": "float",
+        "category": "急速与武器技能",
+        "min": 0.0,
+        "max": 0.5,
+        "default": 0.0
+      },
+      {
+        "key": "ranged_haste_per_rank",
+        "type": "float",
+        "category": "急速与武器技能",
+        "min": 0.0,
+        "max": 0.5,
+        "default": 0.0
+      },
+      {
+        "key": "haste_per_rank",
+        "type": "float",
+        "category": "急速与武器技能",
+        "min": 0.0,
+        "max": 0.5,
+        "default": 0.0
+      },
+      {
+        "key": "weapon_skill_per_rank",
+        "type": "int",
+        "category": "急速与武器技能",
+        "min": 0,
+        "max": 15,
+        "default": 0
+      },
+      {
+        "key": "parry_per_rank",
+        "type": "float",
+        "category": "防护与续航",
+        "min": 0.0,
+        "max": 0.1,
+        "default": 0.0
+      },
+      {
+        "key": "block_chance_per_rank",
+        "type": "float",
+        "category": "防护与续航",
+        "min": 0.0,
+        "max": 0.1,
+        "default": 0.0
+      },
+      {
+        "key": "block_value_per_rank",
+        "type": "float",
+        "category": "防护与续航",
+        "min": 0.0,
+        "max": 80.0,
+        "default": 0.0
+      },
+      {
+        "key": "heal_pct_per_rank",
+        "type": "float",
+        "category": "防护与续航",
+        "min": 0.0,
+        "max": 0.3,
+        "default": 0.0
+      },
+      {
+        "key": "spell_duration_pct_per_rank",
+        "type": "float",
+        "category": "防护与续航",
+        "min": 0.0,
+        "max": 0.3,
+        "default": 0.0
+      },
+      {
+        "key": "mp5_per_rank",
+        "type": "float",
+        "category": "防护与续航",
+        "min": 0.0,
+        "max": 40.0,
+        "default": 0.0
+      },
+      {
+        "key": "threat_pct_per_rank",
+        "type": "float",
+        "category": "仇恨",
+        "min": 0.0,
+        "max": 2.0,
+        "default": 0.0,
+        "description": "每点天赋提升的仇恨倍率（0.06 = +6% 仇恨）"
+      },
+      {
+        "key": "spec_heal_mult",
+        "type": "float",
+        "category": "专精倍率",
+        "min": 0.5,
+        "max": 2.5,
+        "default": 1.0,
+        "description": "仅写在专精根天赋上：该专精成为主分支后的全局治疗倍率"
+      }
+    ],
+    "loot_table": [
+      {
+        "key": "name_key",
+        "type": "string",
+        "category": "掉落表",
+        "ref_type": "string_key",
+        "default": "str.loot.default"
+      },
+      {
+        "key": "drop_rolls",
+        "type": "int",
+        "category": "掉落表",
+        "min": 1,
+        "max": 5,
+        "default": 1
+      },
+      {
+        "key": "entries",
+        "type": "string",
+        "category": "掉落条目(item:chance)",
+        "default": ""
+      }
+    ],
+    "upgrade": [
+      {
+        "key": "name_key",
+        "type": "string",
+        "category": "科技树",
+        "ref_type": "string_key",
+        "default": "str.upg.default"
+      },
+      {
+        "key": "max_level",
+        "type": "int",
+        "category": "科技树",
+        "min": 1,
+        "max": 10,
+        "default": 3
+      },
+      {
+        "key": "gold_cost",
+        "type": "int",
+        "category": "科技树",
+        "min": 0,
+        "max": 10000,
+        "default": 150
+      },
+      {
+        "key": "lumber_cost",
+        "type": "int",
+        "category": "科技树",
+        "min": 0,
+        "max": 10000,
+        "default": 50
+      },
+      {
+        "key": "damage_per_level",
+        "type": "float",
+        "category": "科技加成",
+        "min": 0.0,
+        "max": 500.0,
+        "default": 0.0
+      },
+      {
+        "key": "armor_per_level",
+        "type": "float",
+        "category": "科技加成",
+        "min": 0.0,
+        "max": 100.0,
+        "default": 0.0
+      },
+      {
+        "key": "spell_pwr_per_level",
+        "type": "float",
+        "category": "科技加成",
+        "min": 0.0,
+        "max": 5.0,
+        "default": 0.0
+      },
+      {
+        "key": "requires_buildings",
+        "type": "string",
+        "category": "科技树",
+        "default": ""
+      },
+      {
+        "key": "requires_upgrades",
+        "type": "string",
+        "category": "科技树",
+        "default": "",
+        "description": "逗号分隔的前置科技；写 upgrade.id:2 表示需要该科技达到 2 级"
+      }
+    ],
+    "doodad": [
+      {
+        "key": "name_key",
+        "type": "string",
+        "category": "基础信息",
+        "ref_type": "string_key",
+        "default": "str.doodad.default"
+      },
+      {
+        "key": "model_kind",
+        "type": "string",
+        "category": "表现",
+        "ref_type": "model",
+        "default": "pine_tree"
+      },
+      {
+        "key": "category_tag",
+        "type": "string",
+        "category": "表现",
+        "default": "foliage"
+      },
+      {
+        "key": "color_hex",
+        "type": "string",
+        "category": "表现",
+        "default": "#ffffff"
+      },
+      {
+        "key": "default_scale",
+        "type": "float",
+        "category": "表现",
+        "min": 0.1,
+        "max": 5.0,
+        "default": 1.0
+      },
+      {
+        "key": "casts_shadow",
+        "type": "bool",
+        "category": "表现",
+        "default": true
+      },
+      {
+        "key": "min_scale",
+        "type": "float",
+        "category": "随机变化",
+        "min": 0.1,
+        "max": 5.0,
+        "default": 0.85
+      },
+      {
+        "key": "max_scale",
+        "type": "float",
+        "category": "随机变化",
+        "min": 0.1,
+        "max": 5.0,
+        "default": 1.25
+      },
+      {
+        "key": "random_yaw",
+        "type": "bool",
+        "category": "随机变化",
+        "default": true
+      },
+      {
+        "key": "blocks_path",
+        "type": "bool",
+        "category": "碰撞与寻路",
+        "default": true
+      },
+      {
+        "key": "collision_radius",
+        "type": "float",
+        "category": "碰撞与寻路",
+        "min": 0.0,
+        "max": 5.0,
+        "default": 0.45
+      },
+      {
+        "key": "walkable_top",
+        "type": "bool",
+        "category": "碰撞与寻路",
+        "default": false
+      }
+    ],
+    "destructible": [
+      {
+        "key": "name_key",
+        "type": "string",
+        "category": "基础信息",
+        "ref_type": "string_key",
+        "default": "str.destructible.default"
+      },
+      {
+        "key": "model_kind",
+        "type": "string",
+        "category": "表现",
+        "ref_type": "model",
+        "default": "rock"
+      },
+      {
+        "key": "color_hex",
+        "type": "string",
+        "category": "表现",
+        "default": "#d4a359"
+      },
+      {
+        "key": "scale",
+        "type": "float",
+        "category": "表现",
+        "min": 0.2,
+        "max": 5.0,
+        "default": 1.0
+      },
+      {
+        "key": "max_hp",
+        "type": "float",
+        "category": "耐久属性",
+        "min": 1.0,
+        "max": 999999.0,
+        "default": 200.0
+      },
+      {
+        "key": "armor",
+        "type": "float",
+        "category": "耐久属性",
+        "min": 0.0,
+        "max": 200.0,
+        "default": 2.0
+      },
+      {
+        "key": "armor_type",
+        "type": "string",
+        "category": "耐久属性",
+        "default": "fortified"
+      },
+      {
+        "key": "collision_radius",
+        "type": "float",
+        "category": "碰撞与寻路",
+        "min": 0.2,
+        "max": 6.0,
+        "default": 1.2
+      },
+      {
+        "key": "blocks_path",
+        "type": "bool",
+        "category": "碰撞与寻路",
+        "default": true
+      },
+      {
+        "key": "blocks_sight",
+        "type": "bool",
+        "category": "碰撞与寻路",
+        "default": false
+      },
+      {
+        "key": "lumber_yield",
+        "type": "int",
+        "category": "采集与掉落",
+        "min": 0,
+        "max": 10000,
+        "default": 0
+      },
+      {
+        "key": "loot_table",
+        "type": "string",
+        "category": "采集与掉落",
+        "ref_type": "loot_table",
+        "default": ""
+      },
+      {
+        "key": "inline_drops",
+        "type": "string",
+        "category": "采集与掉落",
+        "default": ""
+      },
+      {
+        "key": "explosion_radius",
+        "type": "float",
+        "category": "爆炸效果",
+        "min": 0.0,
+        "max": 20.0,
+        "default": 0.0
+      },
+      {
+        "key": "explosion_damage",
+        "type": "float",
+        "category": "爆炸效果",
+        "min": 0.0,
+        "max": 50000.0,
+        "default": 0.0
+      },
+      {
+        "key": "sfx_hit",
+        "type": "string",
+        "category": "音效",
+        "ref_type": "sound",
+        "default": "sound.base.hit"
+      },
+      {
+        "key": "sfx_death",
+        "type": "string",
+        "category": "音效",
+        "ref_type": "sound",
+        "default": "sound.base.death"
+      }
+    ],
+    "projectile": [
+      {
+        "key": "name_key",
+        "type": "string",
+        "category": "基础信息",
+        "ref_type": "string_key",
+        "default": "str.projectile.default"
+      },
+      {
+        "key": "model_kind",
+        "type": "string",
+        "category": "表现",
+        "ref_type": "model",
+        "default": "orb"
+      },
+      {
+        "key": "vfx_kind",
+        "type": "string",
+        "category": "视觉特效",
+        "default": "frost_nova"
+      },
+      {
+        "key": "color_hex",
+        "type": "string",
+        "category": "表现",
+        "default": "#38bdf8"
+      },
+      {
+        "key": "speed",
+        "type": "float",
+        "category": "弹道物理",
+        "min": 1.0,
+        "max": 100.0,
+        "default": 18.0
+      },
+      {
+        "key": "arc_height",
+        "type": "float",
+        "category": "弹道物理",
+        "min": 0.0,
+        "max": 10.0,
+        "default": 0.35
+      },
+      {
+        "key": "homing",
+        "type": "bool",
+        "category": "弹道物理",
+        "default": true
+      },
+      {
+        "key": "collision_radius",
+        "type": "float",
+        "category": "弹道物理",
+        "min": 0.05,
+        "max": 5.0,
+        "default": 0.3
+      },
+      {
+        "key": "splash_radius",
+        "type": "float",
+        "category": "命中效果",
+        "min": 0.0,
+        "max": 20.0,
+        "default": 0.0
+      },
+      {
+        "key": "pierce_count",
+        "type": "int",
+        "category": "命中效果",
+        "min": 0,
+        "max": 20,
+        "default": 0
+      },
+      {
+        "key": "impact_buff",
+        "type": "string",
+        "category": "命中效果",
+        "ref_type": "buff",
+        "default": ""
+      },
+      {
+        "key": "sfx_launch",
+        "type": "string",
+        "category": "音效",
+        "ref_type": "sound",
+        "default": "sound.base.spell"
+      },
+      {
+        "key": "sfx_impact",
+        "type": "string",
+        "category": "音效",
+        "ref_type": "sound",
+        "default": "sound.base.hit"
+      }
+    ],
+    "sound": [
+      {
+        "key": "name_key",
+        "type": "string",
+        "category": "基础信息",
+        "ref_type": "string_key",
+        "default": "str.sound.default"
+      },
+      {
+        "key": "clip_id",
+        "type": "string",
+        "category": "音频资产",
+        "default": "sound.base.click"
+      },
+      {
+        "key": "file_path",
+        "type": "string",
+        "category": "音频资产",
+        "default": ""
+      },
+      {
+        "key": "channel",
+        "type": "string",
+        "category": "混音参数",
+        "default": "sfx"
+      },
+      {
+        "key": "volume",
+        "type": "float",
+        "category": "混音参数",
+        "min": 0.0,
+        "max": 2.0,
+        "default": 0.85
+      },
+      {
+        "key": "pitch",
+        "type": "float",
+        "category": "混音参数",
+        "min": 0.25,
+        "max": 4.0,
+        "default": 1.0
+      },
+      {
+        "key": "pitch_variance",
+        "type": "float",
+        "category": "混音参数",
+        "min": 0.0,
+        "max": 0.5,
+        "default": 0.05
+      },
+      {
+        "key": "is_3d",
+        "type": "bool",
+        "category": "空间音频",
+        "default": true
+      },
+      {
+        "key": "min_distance",
+        "type": "float",
+        "category": "空间音频",
+        "min": 0.5,
+        "max": 50.0,
+        "default": 4.0
+      },
+      {
+        "key": "max_distance",
+        "type": "float",
+        "category": "空间音频",
+        "min": 5.0,
+        "max": 200.0,
+        "default": 45.0
+      },
+      {
+        "key": "loop",
+        "type": "bool",
+        "category": "播放模式",
+        "default": false
+      },
+      {
+        "key": "priority",
+        "type": "int",
+        "category": "播放模式",
+        "min": 0,
+        "max": 100,
+        "default": 50
+      }
+    ],
+    "region": [
+      {
+        "key": "name_key",
+        "type": "string",
+        "category": "区域信息",
+        "ref_type": "string_key",
+        "default": "str.region.default"
+      },
+      {
+        "key": "x",
+        "type": "float",
+        "category": "区域范围",
+        "min": 0.0,
+        "max": 256.0,
+        "default": 16.0
+      },
+      {
+        "key": "y",
+        "type": "float",
+        "category": "区域范围",
+        "min": 0.0,
+        "max": 256.0,
+        "default": 16.0
+      },
+      {
+        "key": "width",
+        "type": "float",
+        "category": "区域范围",
+        "min": 1.0,
+        "max": 256.0,
+        "default": 8.0
+      },
+      {
+        "key": "height",
+        "type": "float",
+        "category": "区域范围",
+        "min": 1.0,
+        "max": 256.0,
+        "default": 8.0
+      },
+      {
+        "key": "color_hex",
+        "type": "string",
+        "category": "区域表现",
+        "default": "#33bfff"
+      },
+      {
+        "key": "description",
+        "type": "string",
+        "category": "区域信息",
+        "default": ""
+      }
+    ],
+    "camera": [
+      {
+        "key": "name_key",
+        "type": "string",
+        "category": "镜头信息",
+        "ref_type": "string_key",
+        "default": "str.camera.default"
+      },
+      {
+        "key": "target_x",
+        "type": "float",
+        "category": "镜头位置",
+        "min": 0.0,
+        "max": 256.0,
+        "default": 16.0
+      },
+      {
+        "key": "target_y",
+        "type": "float",
+        "category": "镜头位置",
+        "min": 0.0,
+        "max": 256.0,
+        "default": 16.0
+      },
+      {
+        "key": "target_z",
+        "type": "float",
+        "category": "镜头位置",
+        "min": -50.0,
+        "max": 100.0,
+        "default": 0.0
+      },
+      {
+        "key": "distance",
+        "type": "float",
+        "category": "镜头参数",
+        "min": 2.0,
+        "max": 120.0,
+        "default": 22.0
+      },
+      {
+        "key": "yaw",
+        "type": "float",
+        "category": "镜头参数",
+        "min": -360.0,
+        "max": 360.0,
+        "default": 45.0
+      },
+      {
+        "key": "pitch",
+        "type": "float",
+        "category": "镜头参数",
+        "min": 10.0,
+        "max": 89.0,
+        "default": 45.0
+      },
+      {
+        "key": "transition",
+        "type": "float",
+        "category": "镜头参数",
+        "min": 0.0,
+        "max": 10.0,
+        "default": 0.6
+      },
+      {
+        "key": "hotkey_slot",
+        "type": "int",
+        "category": "镜头参数",
+        "min": 0,
+        "max": 9,
+        "default": 0
+      }
+    ],
+    "mount": [
+      {
+        "key": "name_key",
+        "type": "string",
+        "category": "基础信息",
+        "ref_type": "string_key",
+        "default": "str.mount.default"
+      },
+      {
+        "key": "desc_key",
+        "type": "string",
+        "category": "基础信息",
+        "ref_type": "string_key",
+        "default": ""
+      },
+      {
+        "key": "icon",
+        "type": "string",
+        "category": "基础信息",
+        "default": ""
+      },
+      {
+        "key": "model_kind",
+        "type": "string",
+        "category": "表现",
+        "ref_type": "model",
+        "default": ""
+      },
+      {
+        "key": "rider_height",
+        "type": "float",
+        "category": "表现",
+        "min": 0.0,
+        "max": 2.0,
+        "default": 0.55
+      },
+      {
+        "key": "scale",
+        "type": "float",
+        "category": "表现",
+        "min": 0.5,
+        "max": 2.5,
+        "default": 1.0
+      },
+      {
+        "key": "speed_pct",
+        "type": "float",
+        "category": "数值",
+        "min": 0.0,
+        "max": 1.5,
+        "default": 0.6
+      },
+      {
+        "key": "can_fly",
+        "type": "bool",
+        "category": "数值",
+        "default": false,
+        "description": "v1 仅数据预留，不接飞行/穿障"
+      },
+      {
+        "key": "cast_time_sec",
+        "type": "float",
+        "category": "规则",
+        "min": 0.0,
+        "max": 10.0,
+        "default": 1.5
+      },
+      {
+        "key": "dismount_on_damage",
+        "type": "bool",
+        "category": "规则",
+        "default": true
+      },
+      {
+        "key": "dismount_in_combat",
+        "type": "bool",
+        "category": "规则",
+        "default": true
+      },
+      {
+        "key": "level_required",
+        "type": "int",
+        "category": "门槛",
+        "min": 1,
+        "max": 60,
+        "default": 1
+      },
+      {
+        "key": "req_faction",
+        "type": "string",
+        "category": "门槛",
+        "ref_type": "faction",
+        "default": ""
+      },
+      {
+        "key": "req_standing_min",
+        "type": "string",
+        "category": "门槛",
+        "default": ""
+      }
+    ],
+    "faction": [
+      {
+        "key": "name_key",
+        "type": "string",
+        "category": "基础信息",
+        "ref_type": "string_key",
+        "default": "str.faction.default"
+      },
+      {
+        "key": "desc_key",
+        "type": "string",
+        "category": "基础信息",
+        "ref_type": "string_key",
+        "default": ""
+      },
+      {
+        "key": "icon",
+        "type": "string",
+        "category": "基础信息",
+        "default": ""
+      },
+      {
+        "key": "color_hex",
+        "type": "string",
+        "category": "基础信息",
+        "default": "#d4af37"
+      },
+      {
+        "key": "group",
+        "type": "string",
+        "category": "基础信息",
+        "default": "主要阵营"
+      },
+      {
+        "key": "initial_rep",
+        "type": "int",
+        "category": "数值",
+        "min": -42000,
+        "max": 42000,
+        "default": 0
+      },
+      {
+        "key": "visible",
+        "type": "bool",
+        "category": "基础信息",
+        "default": true
+      }
+    ],
+    "glyph": [
+      {
+        "key": "name_key",
+        "type": "string",
+        "category": "基础信息",
+        "ref_type": "string_key",
+        "default": "str.glyph.default"
+      },
+      {
+        "key": "desc_key",
+        "type": "string",
+        "category": "基础信息",
+        "ref_type": "string_key",
+        "default": ""
+      },
+      {
+        "key": "icon",
+        "type": "string",
+        "category": "基础信息",
+        "default": ""
+      },
+      {
+        "key": "glyph_type",
+        "type": "string",
+        "category": "规则",
+        "default": "major",
+        "description": "major 主雕文 / minor 次级雕文"
+      },
+      {
+        "key": "class_restriction",
+        "type": "string",
+        "category": "规则",
+        "default": ""
+      },
+      {
+        "key": "req_hero_level",
+        "type": "int",
+        "category": "规则",
+        "min": 1,
+        "max": 60,
+        "default": 1
+      },
+      {
+        "key": "enhance_ability_id",
+        "type": "string",
+        "category": "效果",
+        "ref_type": "ability",
+        "default": ""
+      },
+      {
+        "key": "unlock_ability_id",
+        "type": "string",
+        "category": "效果",
+        "ref_type": "ability",
+        "default": ""
+      },
+      {
+        "key": "ability_dmg_pct",
+        "type": "float",
+        "category": "技能强化",
+        "min": -0.9,
+        "max": 2.0,
+        "default": 0.0
+      },
+      {
+        "key": "ability_cd_pct",
+        "type": "float",
+        "category": "技能强化",
+        "min": -0.9,
+        "max": 2.0,
+        "default": 0.0
+      },
+      {
+        "key": "ability_mana_pct",
+        "type": "float",
+        "category": "技能强化",
+        "min": -0.9,
+        "max": 2.0,
+        "default": 0.0
+      },
+      {
+        "key": "ability_crit",
+        "type": "float",
+        "category": "技能强化",
+        "min": -1.0,
+        "max": 1.0,
+        "default": 0.0
+      },
+      {
+        "key": "ability_radius_pct",
+        "type": "float",
+        "category": "技能强化",
+        "min": -0.9,
+        "max": 2.0,
+        "default": 0.0
+      },
+      {
+        "key": "ability_range_pct",
+        "type": "float",
+        "category": "技能强化",
+        "min": -0.9,
+        "max": 2.0,
+        "default": 0.0
+      },
+      {
+        "key": "ability_cast_time_pct",
+        "type": "float",
+        "category": "技能强化",
+        "min": -0.9,
+        "max": 2.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_str",
+        "type": "float",
+        "category": "被动加成",
+        "min": -500.0,
+        "max": 500.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_agi",
+        "type": "float",
+        "category": "被动加成",
+        "min": -500.0,
+        "max": 500.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_int",
+        "type": "float",
+        "category": "被动加成",
+        "min": -500.0,
+        "max": 500.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_sta",
+        "type": "float",
+        "category": "被动加成",
+        "min": -500.0,
+        "max": 500.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_spi",
+        "type": "float",
+        "category": "被动加成",
+        "min": -500.0,
+        "max": 500.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_hp",
+        "type": "float",
+        "category": "被动加成",
+        "min": -5000.0,
+        "max": 5000.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_damage_pct",
+        "type": "float",
+        "category": "被动加成",
+        "min": -0.9,
+        "max": 1.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_crit",
+        "type": "float",
+        "category": "被动加成",
+        "min": -1.0,
+        "max": 1.0,
+        "default": 0.0
+      }
+    ],
+    "rune": [
+      {
+        "key": "name_key",
+        "type": "string",
+        "category": "基础信息",
+        "ref_type": "string_key",
+        "default": "str.rune.default"
+      },
+      {
+        "key": "material_cost",
+        "type": "string",
+        "category": "镶嵌费用",
+        "default": "",
+        "description": "附魔商人镶嵌该宝石所需材料，格式 item_id:数量,item_id:数量"
+      },
+      {
+        "key": "gold_cost",
+        "type": "int",
+        "category": "镶嵌费用",
+        "min": 0,
+        "max": 1000000,
+        "default": 0,
+        "description": "附魔商人镶嵌该宝石收取的金币手续费"
+      },
+      {
+        "key": "desc_key",
+        "type": "string",
+        "category": "基础信息",
+        "ref_type": "string_key",
+        "default": ""
+      },
+      {
+        "key": "icon",
+        "type": "string",
+        "category": "基础信息",
+        "default": ""
+      },
+      {
+        "key": "rune_type",
+        "type": "string",
+        "category": "规则",
+        "default": "offense",
+        "description": "offense/defense/utility/prismatic（仅 UI 筛选）"
+      },
+      {
+        "key": "tier",
+        "type": "int",
+        "category": "规则",
+        "min": 1,
+        "max": 5,
+        "default": 1
+      },
+      {
+        "key": "class_restriction",
+        "type": "string",
+        "category": "规则",
+        "default": ""
+      },
+      {
+        "key": "bonus_damage",
+        "type": "float",
+        "category": "属性加成",
+        "min": -5000.0,
+        "max": 5000.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_attack_power",
+        "type": "float",
+        "category": "属性加成",
+        "min": -5000.0,
+        "max": 5000.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_spell_damage",
+        "type": "float",
+        "category": "属性加成",
+        "min": -5000.0,
+        "max": 5000.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_aspd_pct",
+        "type": "float",
+        "category": "属性加成",
+        "min": -10.0,
+        "max": 10.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_armor",
+        "type": "float",
+        "category": "属性加成",
+        "min": -5000.0,
+        "max": 5000.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_hp",
+        "type": "float",
+        "category": "属性加成",
+        "min": -5000.0,
+        "max": 5000.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_magic_resist",
+        "type": "float",
+        "category": "属性加成",
+        "min": -5000.0,
+        "max": 5000.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_str",
+        "type": "float",
+        "category": "属性加成",
+        "min": -500.0,
+        "max": 500.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_agi",
+        "type": "float",
+        "category": "属性加成",
+        "min": -500.0,
+        "max": 500.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_sta",
+        "type": "float",
+        "category": "属性加成",
+        "min": -500.0,
+        "max": 500.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_spi",
+        "type": "float",
+        "category": "属性加成",
+        "min": -500.0,
+        "max": 500.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_int",
+        "type": "float",
+        "category": "属性加成",
+        "min": -500.0,
+        "max": 500.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_mp5",
+        "type": "float",
+        "category": "属性加成",
+        "min": -500.0,
+        "max": 500.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_speed_pct",
+        "type": "float",
+        "category": "属性加成",
+        "min": -10.0,
+        "max": 10.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_crit",
+        "type": "float",
+        "category": "属性加成",
+        "min": -10.0,
+        "max": 10.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_dodge",
+        "type": "float",
+        "category": "属性加成",
+        "min": -10.0,
+        "max": 10.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_hit",
+        "type": "float",
+        "category": "属性加成",
+        "min": -10.0,
+        "max": 10.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_spell_hit",
+        "type": "float",
+        "category": "属性加成",
+        "min": -10.0,
+        "max": 10.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_crit_damage",
+        "type": "float",
+        "category": "属性加成",
+        "min": -10.0,
+        "max": 10.0,
+        "default": 0.0
+      },
+      {
+        "key": "on_hit_buff",
+        "type": "string",
+        "category": "触发",
+        "ref_type": "buff",
+        "default": ""
+      },
+      {
+        "key": "on_hit_lifesteal",
+        "type": "float",
+        "category": "触发",
+        "min": 0.0,
+        "max": 500.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_spell_haste",
+        "type": "float",
+        "category": "急速与武器技能",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_melee_haste",
+        "type": "float",
+        "category": "急速与武器技能",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_ranged_haste",
+        "type": "float",
+        "category": "急速与武器技能",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_haste",
+        "type": "float",
+        "category": "急速与武器技能",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.0
+      },
+      {
+        "key": "bonus_weapon_skill",
+        "type": "int",
+        "category": "急速与武器技能",
+        "min": 0,
+        "max": 30,
+        "default": 0
+      },
+      {
+        "key": "proc_chance",
+        "type": "float",
+        "category": "Proc触发",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.0
+      },
+      {
+        "key": "proc_cooldown_sec",
+        "type": "float",
+        "category": "Proc触发",
+        "min": 0.0,
+        "max": 600.0,
+        "default": 0.0
+      },
+      {
+        "key": "proc_self_buff",
+        "type": "string",
+        "category": "Proc触发",
+        "ref_type": "buff",
+        "default": ""
+      },
+      {
+        "key": "proc_glow_sec",
+        "type": "float",
+        "category": "Proc触发",
+        "min": 0.0,
+        "max": 120.0,
+        "default": 0.0
+      }
+    ]
+  }
+}
